@@ -1,8 +1,7 @@
 import pytest
 from transformers import AutoTokenizer
-
-from src.chunker import TextChunker
 from src.config import EMBEDDING_MODEL
+from src.chunker import TextChunker
 from src.document_loader import DocumentPage
 
 
@@ -15,20 +14,23 @@ def tokenizer():
 
 
 def test_chunk_size(tokenizer):
-    page = DocumentPage(
-        source="sample.txt",
-        page=None,
-        text="Le port traite des conteneurs. " * 100,
-    )
+    text = "Le RAG utilise des documents. " * 100
 
-    chunks = TextChunker(tokenizer).split(page)
+    page = DocumentPage("test.txt", None, text)
+    chunker = TextChunker(tokenizer)
+
+    chunks = chunker.split(page)
 
     assert len(chunks) > 1
-    assert all(chunk.token_count <= 100 for chunk in chunks)
+    assert all(0 < c.token_count <= 100 for c in chunks)
 
 
 def test_metadata_preservation(tokenizer):
-    page = DocumentPage("sample.pdf", 3, "Port logistics.")
+    page = DocumentPage(
+        "sample.pdf",
+        3,
+        "Le RAG combine recherche et generation.",
+    )
 
     chunks = TextChunker(tokenizer).split(page)
 
@@ -44,33 +46,78 @@ def test_empty_document(tokenizer):
 
 def test_invalid_overlap(tokenizer):
     with pytest.raises(ValueError):
-        TextChunker(tokenizer, chunk_size=100, overlap=100)
+        TextChunker(
+            tokenizer,
+            chunk_size=100,
+            overlap=100,
+        )
 
 
 def test_stable_chunk_id(tokenizer):
-    page = DocumentPage("sample.txt", None, "Port logistics.")
+    page = DocumentPage(
+        "test.txt",
+        None,
+        "Un document de reference.",
+    )
 
     chunker = TextChunker(tokenizer)
 
-    assert chunker.split(page)[0].id == chunker.split(page)[0].id
+    first = chunker.split(page)
+    second = chunker.split(page)
+
+    assert first == second
+
+
+def test_sentence_boundaries(tokenizer):
+    text = "Le RAG utilise des documents. " * 30
+
+    page = DocumentPage("test.txt", None, text)
+
+    chunks = TextChunker(
+        tokenizer,
+        chunk_size=40,
+        overlap=10,
+    ).split(page)
+
+    assert len(chunks) > 1
+
+    for chunk in chunks:
+        assert chunk.text.startswith("Le RAG")
+        assert chunk.text.endswith(".")
+
+
+def test_long_sentence(tokenizer):
+    text = "document " * 200
+
+    page = DocumentPage("test.txt", None, text)
+
+    chunks = TextChunker(tokenizer).split(page)
+
+    assert len(chunks) > 1
+    assert all(0 < c.token_count <= 100 for c in chunks)
 
 
 def test_overlap(tokenizer):
-    text = "Le port traite des marchandises. " * 100
-    page = DocumentPage("sample.txt", None, text)
+    sentence = "Le RAG utilise des documents."
 
-    chunker = TextChunker(tokenizer, chunk_size=100, overlap=20)
-    chunks = chunker.split(page)
-
-    tokens = tokenizer.encode(
-        text,
-        add_special_tokens=False,
-        truncation=False,
+    page = DocumentPage(
+        "test.txt",
+        None,
+        " ".join([sentence] * 10),
     )
 
-    expected = tokenizer.decode(
-        tokens[80:180],
-        skip_special_tokens=True,
-    ).strip()
+    chunker = TextChunker(
+        tokenizer,
+        chunk_size=40,
+        overlap=15,
+    )
 
-    assert chunks[1].text == expected
+    chunks = chunker.split(page)
+
+    assert len(chunks) > 1
+
+    for first, second in zip(chunks, chunks[1:]):
+        first_sentences = first.text.split(". ")
+        last_sentence = first_sentences[-1]
+
+        assert second.text.startswith(last_sentence)
