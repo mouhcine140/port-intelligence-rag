@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Generated index
+data/index/*
+!data/index/.gitkeep
+
+# macOS and IDE
+.DS_Store
+.vscode/
+
+# Logs
+*.log
