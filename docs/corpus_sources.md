@@ -18,6 +18,6 @@ Cinq PDF Tanger Med fournis par le candidat ont complété le corpus de démonst
 - `Politique-environnementale-Generale-V1007.pdf`
 - `Rapport-Financier-S1-2026.pdf`
 
-Leur provenance exacte (URL de téléchargement) et les conditions de redistribution n'ont pas été confirmées. Ils restent exclus du dépôt par précaution, ainsi que les résultats détaillés contenant leurs extraits. Les obtenir auprès d'une source autorisée pour reproduire l'évaluation complète. Les empreintes SHA-256 du corpus testé figurent dans `evaluation/benchmark_manifest.json`.
+Leur provenance exacte (URL de téléchargement) et les conditions de redistribution n'ont pas été confirmées. Ils restent exclus du dépôt par précaution, ainsi que les résultats détaillés contenant leurs extraits. Les obtenir auprès d'une source autorisée pour reproduire l'évaluation complète. Les empreintes SHA-256 du corpus testé figurent dans `docs/benchmark_results.json`, et chaque exécution de `python -m evaluation.run` enregistre celles du corpus utilisé.
 
 Les documents fictifs et réels doivent rester clairement distingués. Les questions de référence et les résultats d'évaluation sont conservés hors du répertoire indexé `data/documents/`.

@@ -1,7 +1,8 @@
 import hashlib
 import re
 from dataclasses import dataclass
-from src.config import CHUNK_SIZE, CHUNK_OVERLAP
+
+from src.config import CHUNK_OVERLAP, CHUNK_SIZE
 from src.document_loader import DocumentPage
 
 

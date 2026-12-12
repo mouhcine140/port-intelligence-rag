@@ -1,15 +1,4 @@
 {
-  "configuration": {
-    "generation_model": "qwen2.5:3b",
-    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-    "top_k": 6,
-    "semantic_weight": 0.25,
-    "chunk_size": 100,
-    "chunk_overlap": 20,
-    "num_ctx": 4096,
-    "temperature": 0.0,
-    "max_output_tokens": 500
-  },
   "corpus_sha256": {
     "01_operations_terminal.pdf": "fcb10eb3f1c3d32eec963966b5b193607d30cee57f3b19cdb72b3972b6a50cfd",
     "04_maintenance.txt": "6c46381b0e52529ae82421261ef37936f04db006d83c3c850fed4fa6dfa0d910",
@@ -19,5 +8,9 @@
     "Politique-de-Gestion-des-risques-.pdf": "9bb77c44f0a6ecb611521d0ef7fea9a83e481af17e0b9050e4d42db048eb1268",
     "Politique-environnementale-Generale-V1007.pdf": "f475dbd0b9d59418971b42e0cca950eeb10468f6ed3f7131c04f5b98bbfe137d",
     "Rapport-Financier-S1-2026.pdf": "a67232305f013a04586676f334c2f3aff634a00b7c1d642fcc5d177e7ed086a3"
+  },
+  "question_counts": {
+    "regression": 40,
+    "holdout": 16
   }
 }

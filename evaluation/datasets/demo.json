@@ -1,0 +1,397 @@
+[
+  {
+    "id": "Q14",
+    "question": "Quelle est la capacité nominale annuelle du terminal Alpha fictif du Port Atlas ?",
+    "expected_answer": "850 000 EVP par an.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "factuel"
+  },
+  {
+    "id": "Q15",
+    "question": "À quelle fréquence les portiques du Port Atlas fictif sont-ils entretenus et quel est leur objectif de disponibilité ?",
+    "expected_answer": "Tous les 30 jours ; objectif mensuel de 97 %.",
+    "expected_sources": [
+      {
+        "source": "04_maintenance.txt",
+        "page": null
+      }
+    ],
+    "expected_abstention": false,
+    "category": "factuel"
+  },
+  {
+    "id": "Q16",
+    "question": "Combien de points de branchement frigorifiques possède le terminal Alpha fictif et à quelle fréquence les températures sont-elles relevées ?",
+    "expected_answer": "120 points ; toutes les 4 heures.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "factuel"
+  },
+  {
+    "id": "Q17",
+    "question": "Quel est le tarif horaire du stationnement au terminal Alpha fictif du Port Atlas ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "category": "information_absente"
+  },
+  {
+    "id": "Q19",
+    "question": "Quel est le numéro de téléphone personnel du responsable maintenance du Port Atlas fictif ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "category": "information_absente"
+  },
+  {
+    "id": "V13",
+    "question": "Au terminal Alpha fictif du Port Atlas, combien de temps dure la fenêtre de rendez-vous pour une sortie routière et un retard annule-t-il automatiquement le rendez-vous ?",
+    "expected_answer": "45 minutes. Non, le guichet examine les possibilités de replanification.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false,
+    "category": "factuel_multiple"
+  },
+  {
+    "id": "V14",
+    "question": "Quelles informations doit contenir chaque ordre de travail selon le plan de maintenance du Port Atlas fictif ?",
+    "expected_answer": "Un identifiant, l’équipement concerné, la date prévue, la nature de l’intervention et son état.",
+    "expected_sources": [
+      {
+        "source": "04_maintenance.txt",
+        "page": null
+      }
+    ],
+    "expected_abstention": false,
+    "category": "enumeration"
+  },
+  {
+    "id": "V15",
+    "question": "Comment déterminer la température de consigne d’un conteneur frigorifique au Port Atlas fictif ? Existe-t-il une valeur universelle ?",
+    "expected_answer": "La consigne est communiquée dans le dossier de transport de chaque unité ; il n’existe pas de température universelle.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "interpretation"
+  },
+  {
+    "id": "V17",
+    "question": "Combien d’EVP le terminal Alpha fictif a-t-il effectivement traités pendant l’année 2026 ?",
+    "expected_answer": "Information absente. Les 850 000 EVP sont une capacité nominale, pas le trafic effectivement réalisé.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "category": "information_absente"
+  },
+  {
+    "id": "V18",
+    "question": "Quel est le prix d’achat exact d’un portique de remplacement pour le terminal Alpha fictif ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "category": "information_absente"
+  },
+  {
+    "id": "H08",
+    "question": "Comment les équipes de travail sont-elles organisées au terminal Alpha fictif : nombre d'équipes et durée d'un quart ?",
+    "expected_answer": "Trois équipes de huit heures.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H09",
+    "question": "Quelles trois catégories d'information figurent dans le dossier de fin de quart du terminal Alpha fictif ?",
+    "expected_answer": "Mouvements réalisés, anomalies, opérations reportées.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H10",
+    "question": "Que se passe-t-il lors de la réception d'un conteneur au Port Atlas fictif si son numéro ou sa destination présente une divergence ?",
+    "expected_answer": "Mise en attente administrative jusqu'à clarification.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H11",
+    "question": "À quelle fréquence le stock de pièces de maintenance est-il revu au Port Atlas fictif ? Existe-t-il un seuil unique pour toutes les pièces ?",
+    "expected_answer": "Chaque semaine ; non, aucun seuil unique.",
+    "expected_sources": [
+      {
+        "source": "04_maintenance.txt",
+        "page": null
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H12",
+    "question": "Comment faut-il traiter une donnée manquante dans le tableau de suivi frigorifique du Port Atlas fictif ?",
+    "expected_answer": "La signaler comme manquante, sans la remplacer par une estimation silencieuse.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H13",
+    "question": "Combien d'heures supplémentaires les équipes du terminal Alpha fictif ont-elles effectivement effectuées en novembre 2026 ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true
+  },
+  {
+    "id": "H14",
+    "question": "Quelle marque et quel modèle exacts de capteurs de température équipent les conteneurs frigorifiques du Port Atlas fictif ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true
+  },
+  {
+    "id": "D01",
+    "question": "Combien d'engins de parc compte le terminal Alpha fictif du Port Atlas ?",
+    "expected_answer": "12 engins de parc.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D02",
+    "question": "Que fait le planificateur du terminal Alpha fictif avant chaque escale ?",
+    "expected_answer": "Il rapproche les volumes annoncés des moyens disponibles.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D03",
+    "question": "Où faut-il enregistrer un changement de plan au terminal Alpha fictif ?",
+    "expected_answer": "Dans le système de gestion du terminal.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D04",
+    "question": "Quand les écarts relevés dans le dossier de fin de quart sont-ils examinés au Port Atlas fictif ?",
+    "expected_answer": "Lors du point quotidien de coordination.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D05",
+    "question": "Quels documents un dossier de sortie routière doit-il comporter au terminal Alpha fictif ?",
+    "expected_answer": "Une autorisation de livraison et un rendez-vous confirmé.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D06",
+    "question": "Quelle fonction coordonne les mouvements pendant un quart au terminal Alpha fictif ?",
+    "expected_answer": "Le chef de quart.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D07",
+    "question": "Qui vérifie les écarts entre l'inventaire physique et le système au terminal Alpha fictif ?",
+    "expected_answer": "Le responsable de parc.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D08",
+    "question": "À qui est transmise une divergence constatée à la réception d'un conteneur frigorifique au Port Atlas fictif ?",
+    "expected_answer": "Au coordinateur responsable, avant la poursuite du traitement.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D09",
+    "question": "Quelles informations le tableau de suivi frigorifique du Port Atlas fictif associe-t-il à chaque conteneur ?",
+    "expected_answer": "Son emplacement, sa consigne et la date du dernier relevé.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D10",
+    "question": "Que distingue le rapport mensuel des conteneurs frigorifiques du Port Atlas fictif ?",
+    "expected_answer": "Les unités reçues, les anomalies enregistrées et les anomalies clôturées.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D11",
+    "question": "Que communique le responsable lors du changement d'équipe pour les conteneurs frigorifiques du Port Atlas fictif ?",
+    "expected_answer": "La liste des anomalies ouvertes et des unités nécessitant un suivi particulier.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D12",
+    "question": "Comment les heures d'arrêt des portiques sont-elles classées au Port Atlas fictif ?",
+    "expected_answer": "Par catégorie, pour distinguer les interventions préventives et les indisponibilités imprévues.",
+    "expected_sources": [
+      {
+        "source": "04_maintenance.txt",
+        "page": null
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D13",
+    "question": "Comment la disponibilité technique des portiques est-elle calculée au Port Atlas fictif ?",
+    "expected_answer": "Les heures disponibles rapportées aux heures planifiées.",
+    "expected_sources": [
+      {
+        "source": "04_maintenance.txt",
+        "page": null
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D14",
+    "question": "Que fait le responsable maintenance du Port Atlas fictif face à une anomalie récurrente ?",
+    "expected_answer": "Il ouvre une analyse de cause et documente les mesures retenues.",
+    "expected_sources": [
+      {
+        "source": "04_maintenance.txt",
+        "page": null
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D15",
+    "question": "À quelles conditions la consigne de température d'un conteneur frigorifique peut-elle être changée au Port Atlas fictif ?",
+    "expected_answer": "Le changement doit être justifié et autorisé.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false,
+    "category": "demo"
+  },
+  {
+    "id": "D16",
+    "question": "Quel est le nom du chef de quart actuel du terminal Alpha fictif du Port Atlas ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "category": "abstention"
+  },
+  {
+    "id": "D17",
+    "question": "Combien de conteneurs frigorifiques le terminal Alpha fictif a-t-il reçus en novembre 2026 ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true,
+    "category": "abstention"
+  }
+]

@@ -1,0 +1,17 @@
+[project]
+name = "port-intelligence-rag"
+version = "1.1.0"
+description = "Assistant RAG local pour documents portuaires (PDF et TXT), avec citations et abstention."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs the MiniLM model downloaded locally (skipped otherwise)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

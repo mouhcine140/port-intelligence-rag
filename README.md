@@ -1,133 +1,145 @@
 # Port Intelligence RAG
 
-Assistant documentaire local pour l'analyse de documents portuaires (PDF et TXT). Prototype réalisé dans le cadre d'un challenge technique CIRES Technologies ; il ne constitue pas un produit officiel de CIRES ou de Tanger Med.
+[![CI](https://github.com/mouhcine140/port-intelligence-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/mouhcine140/port-intelligence-rag/actions/workflows/ci.yml)
 
-## Fonctionnalités
+Prototype d'assistant documentaire local pour les activités portuaires. Il répond en français à partir de PDF et TXT, affiche les passages cités avec leur document et leur page (si disponible), et tente de s'abstenir lorsque les documents ne suffisent pas. Aucun service d'IA cloud ni clé API ne sont nécessaires à l'inférence. Le téléchargement initial des modèles et dépendances nécessite Internet.
 
-- Import de plusieurs PDF textuels et fichiers TXT, ou chargement du corpus de démonstration.
-- Recherche hybride sémantique et lexicale, puis génération d'une réponse en français.
-- Citations associées aux documents et aux pages ; passages récupérés et latences consultables.
-- Abstention lorsque l'information documentaire paraît insuffisante.
-- Inférence locale via Ollama, sans clé API pour le pipeline principal.
+## Résultats mesurés — 12 décembre 2026
+
+MacBook Pro M1, 8 Go, Python 3.11, Qwen3 4B Instruct via Ollama. Corpus complet : 8 documents, 402 passages, empreintes SHA-256 vérifiées, aucune question ignorée.
+
+| Indicateur | Régression (40) | Holdout (16) |
+|---|---:|---:|
+| Recall@1 (pages) | 81,25 % | 100 % |
+| Recall@3 / Recall@6 | 100 % | 100 % |
+| Recall du contexte | 100 % | 100 % |
+| MRR@10 | 0,9115 | 1,0000 |
+| Exactitude du contenu | 38/40 (95 %) | 15/16 (93,75 %) |
+| Exactitude avec justification complète | 36/40 (90 %) | 15/16 (93,75 %) |
+| Abstentions attendues respectées | 8/8 | 4/4 |
+| Refus injustifiés | 1/32 | 1/12 |
+| Réponses avec citations | 31/31 | 11/11 |
+| Erreurs techniques | 0 | 0 |
+| Latence moyenne totale | 23,16 s | 12,81 s |
+
+43 tests automatisés réussis (7 avertissements de dépréciation SWIG) ; trois scénarios Streamlit réussis sur le corpus fictif. Les résultats sémantiques proviennent d'une relecture assistée par IA, non d'une validation humaine indépendante. Les abstentions justifiées sont comptées comme correctes. Le Holdout, initialement distinct du jeu de réglage, a déjà été évalué sur l'ancienne version : cette exécution constitue un contrôle de non-régression, pas un nouveau test indépendant. Les latences correspondent à des exécutions uniques et ne constituent pas un benchmark matériel contrôlé.
+
+Les résultats agrégés, le détail des variantes et les verdicts par question sont disponibles dans [docs/benchmark_results.json](docs/benchmark_results.json). Les résultats antérieurs sont conservés séparément dans [docs/benchmark_results_historical.json](docs/benchmark_results_historical.json).
 
 ## Architecture
 
 ```mermaid
-flowchart TD
-    A[PDF / TXT] --> B[Extraction et nettoyage]
+flowchart LR
+    A[PDF / TXT] --> B[Extraction texte et tableaux]
     B --> C[Chunks 100 tokens / overlap 20]
-    C --> D[MiniLM - embeddings 384D]
+    C --> D[MiniLM multilingue]
     C --> E[TF-IDF]
     Q[Question] --> R[Recherche hybride]
     D --> R
     E --> R
-    R --> X[Expansion de contexte]
-    X --> P[Prompt avec titre, source et page]
-    P --> L[Qwen 3 4B Instruct / Ollama]
-    L --> S[Streamlit : réponse et citations]
+    R --> S{Pertinence suffisante ?}
+    S -- non --> N[Abstention]
+    S -- oui --> X[Top 6 et voisins]
+    X --> L[Qwen3 4B via Ollama]
+    L --> O[Réponse et citations]
 ```
 
-L'extraction préserve certains blocs des rapports financiers et reconstruit un format de tableau reconnu. Les autres documents utilisent l'extraction textuelle standard. Les embeddings sont normalisés ; le classement combine similarité sémantique (25 %) et TF-IDF (75 %), avec une pénalisation des passages très courts. Les six premiers passages admissibles peuvent être complétés par trois voisins au maximum. Le système utilise NumPy et scikit-learn, sans service de base vectorielle externe. L'index principal est construit en mémoire.
+| Fichier | Rôle |
+|---|---|
+| `src/document_loader.py` | PyMuPDF, texte et tableaux ; traitement sélectif des rapports financiers et reconstruction des lignes reconnues |
+| `src/chunker.py` | Découpage par phrases et fenêtres de tokens pour les phrases longues |
+| `src/embeddings.py` | Embeddings multilingues normalisés, calcul local |
+| `src/retrieval.py` | Index NumPy et TF-IDF en mémoire, recherche hybride et voisinage |
+| `src/pipeline.py` | Indexation, construction du contexte, génération et citations |
+| `src/providers/` | Interface du fournisseur LLM et client Ollama |
+| `src/config.py` | Paramètres via variables d'environnement |
+| `evaluation/` | Datasets, métriques, manifeste SHA-256 et script de benchmark |
+| `app.py` | Interface Streamlit |
 
-Le module `src/grounded.py` réunit la version retenue, partagée entre Streamlit et les évaluations finales. Le validateur JSON post-génération testé pendant le développement n'a pas été retenu. Les citations sont des références aux passages récupérés, pas une garantie de véracité.
+## Choix techniques
 
-## Installation
+- MiniLM multilingue, vecteurs normalisés de 384 dimensions ; chunks de 100 tokens avec chevauchement de 20, pour limiter la troncature à l'encodage (128 tokens, titre et tokens spéciaux compris).
+- Classement hybride : 25 % similarité sémantique, 75 % TF-IDF. Le lexical complète les embeddings sur les sigles, valeurs et noms propres, sans garantir une correspondance exacte.
+- Pénalité de 0,6 pour les passages de 20 tokens ou moins. Sélection des six premiers passages admissibles (maximum des scores sémantique et lexical supérieur ou égal à 0,25), puis ajout de trois voisins au plus sur la même page. Le seuil porte sur les scores individuels, non le score hybride pondéré.
+- Extraction financière spécialisée : conservation de blocs de texte et reconstruction des montants et périodes pour les structures reconnues, en complément de l'extraction générique. Cette méthode ne couvre pas tous les tableaux possibles.
+- Qwen3 4B Instruct, contexte de 4096 tokens, température 0, sortie limitée à 500 tokens. Aucun fine-tuning ; le modèle est guidé par les passages et les métadonnées.
+- Index en mémoire : adapté à la taille du corpus, pas de serveur vectoriel externe nécessaire.
 
-Prérequis : Python 3.11 (environnement de développement : macOS Apple Silicon M1, 8 Go de RAM), Ollama installé et espace disque suffisant pour les modèles. Télécharger Ollama depuis <https://ollama.com/download>.
+## Lancer le projet en local (méthode validée sur Mac)
 
-Depuis le répertoire du projet :
+Prérequis : Python 3.11, [Ollama](https://ollama.com/download) installé et démarré.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pip check
-cp .env.example .env  # uniquement si .env n'existe pas déjà
+cp .env.example .env
 ollama pull qwen3:4b-instruct
 python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
-```
-
-Démarrer Ollama (application ou `ollama serve` dans un autre terminal si le serveur n'est pas déjà actif). Le téléchargement initial des modèles et des dépendances nécessite Internet. Les inférences suivantes utilisent les modèles locaux par défaut. Les dépendances directes sont épinglées dans `requirements.txt`. Les versions transitives de l’ancien environnement sont conservées dans une sauvegarde locale hors dépôt. Une installation dans un environnement neuf reste à vérifier. Le moteur de génération final utilise uniquement Ollama ; aucune clé API cloud n’est requise.
-
-```bash
 python -m streamlit run app.py
 ```
 
-Ouvrir <http://127.0.0.1:8501> puis utiliser **Load demo corpus** ou importer ses propres documents et cliquer sur **Build index**.
+Ouvrir http://localhost:8501 et cliquer sur **Load demo corpus** (ou importer ses propres PDF/TXT). Sur Mac Apple Silicon, privilégier Ollama natif pour bénéficier de l'accélération disponible. Ne pas écraser un fichier `.env` existant lors d'une réinstallation.
 
-### Essayer le corpus fictif
+Exemples sur Port Atlas (corpus fictif) :
 
-- Combien de portiques de quai possède le terminal Alpha fictif du Port Atlas ? (6)
-- Quelle est la fréquence de maintenance préventive des portiques du terminal Alpha ? (30 jours)
-- Quelle est la capacité nominale annuelle du terminal Alpha ? (850 000 EVP)
-- Quel est le prix d'achat exact d'un portique du terminal Alpha ? (information absente)
+- Quelle est la capacité nominale annuelle du terminal Alpha ? → 850 000 EVP.
+- Quelle est la fréquence de maintenance des portiques et leur objectif mensuel de disponibilité ? → 30 jours et 97 %, deux passages cités.
+- Quel est le prix d'achat d'un portique ? → abstention attendue.
 
-Les trois documents de démonstration Port Atlas sont synthétiques. Ils ne décrivent pas des installations réelles. Voir [provenance et corpus](docs/corpus_sources.md).
+### Docker (configuration fournie, non validée en exécution)
 
-## Configuration retenue
+```bash
+docker compose up --build
+```
 
-| Paramètre | Valeur |
-|---|---|
-| LLM | `qwen3:4b-instruct` |
-| Embeddings | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
-| Chunk / overlap | 100 / 20 tokens |
-| Top-K / expansion | 6 / jusqu'à 3 voisins |
-| Poids sémantique / lexical | 0,25 / 0,75 |
-| Contexte LLM | 4096 tokens |
-| Température / maximum de sortie | 0 / 500 tokens |
+Le fichier Compose configure Streamlit sur localhost, Ollama et le téléchargement du modèle. Docker Desktop n'était pas installé sur la machine de validation ; la construction des images et leur démarrage restent à vérifier. Prévoir le téléchargement des modèles et suffisamment de mémoire.
 
-## Tests et résultats
+## Évaluation reproductible
+
+```bash
+python -m evaluation.run --dataset demo
+python -m evaluation.run --dataset demo --generate
+python -m evaluation.run --dataset regression --generate
+python -m evaluation.run --dataset holdout --generate
+```
+
+Les deux dernières commandes exigent le corpus complet d'origine dans `data/documents/` (ou le chemin fourni via `--documents`), avec contrôle des huit SHA-256 et du nombre de questions. Les cinq PDF Tanger Med ne sont pas redistribués ; voir [la provenance](docs/corpus_sources.md). Les trois documents fictifs de démonstration sont inclus. Les rapports JSON/Markdown et les extraits récupérés restent locaux et sont ignorés par Git.
+
+| Dataset | Questions | Sans réponse | Documents |
+|---|---:|---:|---:|
+| demo | 34 | 8 | 3 fictifs |
+| regression | 40 | 8 | 8 mixtes |
+| holdout | 16 | 4 | 8 mixtes |
+
+### Ablation — corpus complet après correction de l'extraction
+
+| Variante | Recall@1 régression | Recall contexte régression | MRR@10 régression | Recall@1 holdout | Recall contexte holdout |
+|---|---:|---:|---:|---:|---:|
+| MiniLM seul | 71,88 % | 100 % | 0,839 | 66,67 % | 83,33 % |
+| TF-IDF seul | 71,88 % | 65,63 % | 0,844 | 83,33 % | 83,33 % |
+| Hybride | 68,75 % | 100 % | 0,841 | 91,67 % | 100 % |
+| + pénalité | 81,25 % | 100 % | 0,911 | 100 % | 100 % |
+| + voisins | 81,25 % | 100 % | 0,911 | 100 % | 100 % |
+
+Le Recall est calculé sur les couples document/page attendus et agrégé sur les questions avec réponse. Le MRR mesure le rang du premier résultat pertinent. L'expansion ne change pas les métriques de pages de ces deux jeux ; un bénéfice sur la génération n'est pas établi par cette ablation. Le seuil ne bloque aucune des 12 questions sans réponse avec la stratégie finale : leurs abstentions ont été produites par le LLM.
+
+Les diagnostics numériques et de couverture des pages citées ne mesurent pas l'exactitude sémantique. Ils peuvent notamment échouer sur les dates équivalentes ou les chiffres facultatifs. La relecture distingue contenu, exhaustivité et justification des affirmations.
+
+## Tests et intégration continue
 
 ```bash
 python -m pytest -q
 ```
 
-Avant le retrait du fournisseur cloud historique : 27 tests réussis, dont 3 spécifiques à ce fournisseur. La suite locale restante doit être relancée après ce nettoyage.
+Les tests couvrent le découpage, le classement, le filtrage et l'expansion, l'extraction financière, les métriques, le fournisseur Ollama et le pipeline. Les doubles de test évitent les appels LLM ; un test marqué `model` nécessite le modèle MiniLM local. Le workflow `.github/workflows/ci.yml` configure Ruff, pytest et l'évaluation du retrieval sur la démonstration ; son exécution sur GitHub reste à confirmer.
 
-Évaluations du 12 décembre 2026 sur le corpus mixte complet (8 documents, 380 chunks) :
+## Limites et pistes d'amélioration
 
-| Métrique | Régression (40) | Holdout (16) |
-|---|---:|---:|
-| Exactitude du contenu, abstentions appropriées incluses | 38/40 (95 %) | 15/16 (93,75 %) |
-| Réponse entièrement justifiée ou abstention appropriée | 36/40 (90 %) | 15/16 (93,75 %) |
-| Présence de citations parmi les réponses données | 31/31 | 11/11 |
-| Abstentions appropriées | 8/8 | 4/4 |
-| Refus injustifiés | 1/32 | 1/12 |
-| Erreurs d'exécution | 0 | 0 |
-| Latence moyenne | 9,64 s | 33,76 s |
+- PDF scannés sans OCR ; extraction des tableaux complexe et dépendante de leur structure.
+- Le modèle peut refuser malgré une preuve pertinente (V06, H02), omettre une information (Q07) ou citer un passage insuffisant (Q16, V10). La couverture des pages n'est pas la couverture des affirmations.
+- Contexte limité, sensibilité aux reformulations, absence de vérification sémantique automatique des citations et de garantie d'absence d'hallucinations.
+- Prototype mono-utilisateur, sans historique de conversation fourni au LLM, sans authentification ni déploiement de production validé.
+- Mesurer sur un corpus inédit et répéter les tests de latence dans des conditions contrôlées avant toute généralisation des résultats.
 
-Les scores de contenu et de justification proviennent d'une revue assistée par IA, non validée par un évaluateur humain indépendant. Le jeu de régression a servi pendant le développement ; le holdout est constitué de questions inédites sur les mêmes documents, pas d'un corpus externe. Le corpus réel n'est pas distribué ici par défaut. Le chargement des seuls documents fictifs ne reproduit donc pas les scores ci-dessus.
-
-Les résultats agrégés sont dans `docs/benchmark_results.json`. Avec les huit fichiers originaux obtenus de manière autorisée, placés dans `data/documents/` sans autres PDF/TXT, les scripts suivants vérifient la configuration et les empreintes SHA-256 avant l'exécution :
-
-```bash
-python -m evaluation.regression_release
-python -m evaluation.holdout_qwen3
-```
-
-Les références ne sont pas indexées et ne sont pas transmises au modèle lors de la génération. Les sorties détaillées, qui contiennent des passages du corpus, restent locales dans `evaluation/results/`. La notation de la qualité des réponses doit être refaite à chaque exécution. `regression_release.py` utilise les mêmes questions et paramètres que le test intégré, mais des références sans extraits copiés et un manifeste séparé.
-
-## Limites et perspectives
-
-- Les PDF scannés nécessitent un OCR non intégré. La reconstruction des tableaux est spécifique à un format reconnu, non universelle.
-- Une citation valide syntaxiquement ne garantit pas que la réponse interprète correctement la preuve. Le test d'interface a notamment révélé une confusion entre une quantité ajoutée et un total ; une formulation explicite a permis d'obtenir la bonne réponse. Le changement de classement et celui de formulation n'ont pas été isolés.
-- Le modèle peut s'abstenir malgré une preuve pertinente. Pas de validation sémantique automatique complète ni de garantie d'absence d'hallucinations.
-- La latence dépend de la machine et du contexte. Le test holdout a notamment présenté un cas nettement plus lent.
-- Prototype mono-utilisateur, sans authentification ni déploiement de production ; les questions sont traitées indépendamment, malgré l'historique affiché.
-- Une extension raisonnable serait l'évaluation sur de nouveaux documents, une extraction PDF plus robuste et un contrôle sémantique des preuves.
-
-## Organisation
-
-```text
-app.py                    Interface Streamlit
-src/                      Chargement, chunking, embeddings, recherche et génération
-src/grounded.py           Pipeline final partagé
-src/providers/            Interface LLMProvider et implémentation Ollama
-data/documents/            Corpus de démonstration fictif
-data/index/                Emplacement des index générés (ignorés par Git)
-evaluation/                Scripts finaux et références d'évaluation
-tests/                     Tests unitaires
-docs/                      Provenance et synthèse des performances
-.env.example              Configuration locale sans secret
-requirements.txt          Dépendances principales
-```
+Prototype réalisé pour un challenge technique CIRES Technologies ; ce n'est pas un produit officiel de CIRES ou de Tanger Med.
