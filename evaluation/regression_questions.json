@@ -1,0 +1,690 @@
+[
+  {
+    "id": "Q01",
+    "question": "Combien de passagers et de véhicules ont transité par le port durant Marhaba 2026 ?",
+    "reference": {
+      "id": "Q01",
+      "question": "Combien de passagers et de véhicules ont transité par le port durant Marhaba 2026 ?",
+      "expected_answer": "1 699 376 passagers et 451 302 véhicules.",
+      "expected_sources": [
+        {
+          "source": "Communication_financiere_T3_2026-WEB.pdf",
+          "page": 1
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q02",
+    "question": "Quel volume de marchandises TMPA a-t-elle traité à fin septembre 2026 et quelle est sa progression ?",
+    "reference": {
+      "id": "Q02",
+      "question": "Quel volume de marchandises TMPA a-t-elle traité à fin septembre 2026 et quelle est sa progression ?",
+      "expected_answer": "127 millions de tonnes, +7,0 %.",
+      "expected_sources": [
+        {
+          "source": "Communication_financiere_T3_2026-WEB.pdf",
+          "page": 1
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q03",
+    "question": "Quel montant d’investissements est annoncé à fin septembre 2026 ?",
+    "reference": {
+      "id": "Q03",
+      "question": "Quel montant d’investissements est annoncé à fin septembre 2026 ?",
+      "expected_answer": "7,1 milliards de dirhams.",
+      "expected_sources": [
+        {
+          "source": "Communication_financiere_T3_2026-WEB.pdf",
+          "page": 1
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q04",
+    "question": "Sur quels référentiels internationaux la politique de gestion des risques du Groupe Tanger Med est-elle alignée ?",
+    "reference": {
+      "id": "Q04",
+      "question": "Sur quels référentiels internationaux la politique de gestion des risques du Groupe Tanger Med est-elle alignée ?",
+      "expected_answer": "ISO 31000 et COSO ERM.",
+      "expected_sources": [
+        {
+          "source": "Politique-de-Gestion-des-risques-.pdf",
+          "page": 3
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q05",
+    "question": "Quels sont les deux critères d’évaluation des risques selon la politique du Groupe Tanger Med ?",
+    "reference": {
+      "id": "Q05",
+      "question": "Quels sont les deux critères d’évaluation des risques selon la politique du Groupe Tanger Med ?",
+      "expected_answer": "Probabilité d’occurrence et impact potentiel.",
+      "expected_sources": [
+        {
+          "source": "Politique-de-Gestion-des-risques-.pdf",
+          "page": 4
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q06",
+    "question": "Quel est le rôle de la fonction Risk Management au sein du Groupe Tanger Med ?",
+    "reference": {
+      "id": "Q06",
+      "question": "Quel est le rôle de la fonction Risk Management au sein du Groupe Tanger Med ?",
+      "expected_answer": "Piloter et coordonner le dispositif, accompagner les entités dans sa mise en œuvre.",
+      "expected_sources": [
+        {
+          "source": "Politique-de-Gestion-des-risques-.pdf",
+          "page": 4
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q07",
+    "question": "À quoi servent les eaux épurées selon la politique environnementale de Tanger Med ?",
+    "reference": {
+      "id": "Q07",
+      "question": "À quoi servent les eaux épurées selon la politique environnementale de Tanger Med ?",
+      "expected_answer": "Arrosage des espaces verts et nettoyage de la voirie ; utilisation encouragée pour le refroidissement ou la maintenance industrielle.",
+      "expected_sources": [
+        {
+          "source": "Politique-environnementale-Generale-V1007.pdf",
+          "page": 5
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q08",
+    "question": "Quel est l’objectif national de réduction des émissions de GES à l’horizon 2035 cité dans la politique environnementale ?",
+    "reference": {
+      "id": "Q08",
+      "question": "Quel est l’objectif national de réduction des émissions de GES à l’horizon 2035 cité dans la politique environnementale ?",
+      "expected_answer": "53 % pour le Royaume du Maroc, et non un objectif propre au Groupe.",
+      "expected_sources": [
+        {
+          "source": "Politique-environnementale-Generale-V1007.pdf",
+          "page": 3
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q09",
+    "question": "Quels sont les trois pôles couverts par la politique relation clients de Tanger Med ?",
+    "reference": {
+      "id": "Q09",
+      "question": "Quels sont les trois pôles couverts par la politique relation clients de Tanger Med ?",
+      "expected_answer": "Portuaire et logistique, industriel, services.",
+      "expected_sources": [
+        {
+          "source": "Politique-Relation-Clients-.pdf",
+          "page": 3
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q10",
+    "question": "Les indicateurs de suivi de la qualité de la relation client sont-ils déjà tous définis selon la politique de mai 2026 ?",
+    "reference": {
+      "id": "Q10",
+      "question": "Les indicateurs de suivi de la qualité de la relation client sont-ils déjà tous définis selon la politique de mai 2026 ?",
+      "expected_answer": "Non. Les modalités seront progressivement définies selon les données et la maturité des dispositifs ; des indicateurs pourront être définis à terme.",
+      "expected_sources": [
+        {
+          "source": "Politique-Relation-Clients-.pdf",
+          "page": 4
+        }
+      ],
+      "category": "interpretation",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q11",
+    "question": "Quel est le chiffre d’affaires de TMPA à fin juin 2026 et sa croissance annuelle ?",
+    "reference": {
+      "id": "Q11",
+      "question": "Quel est le chiffre d’affaires de TMPA à fin juin 2026 et sa croissance annuelle ?",
+      "expected_answer": "2 479 MDH, +8,6 %.",
+      "expected_sources": [
+        {
+          "source": "Rapport-Financier-S1-2026.pdf",
+          "page": 3
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q12",
+    "question": "Quelle certification a été obtenue pour le management des services IT selon le rapport financier de juin 2026 ?",
+    "reference": {
+      "id": "Q12",
+      "question": "Quelle certification a été obtenue pour le management des services IT selon le rapport financier de juin 2026 ?",
+      "expected_answer": "ISO 20000.",
+      "expected_sources": [
+        {
+          "source": "Rapport-Financier-S1-2026.pdf",
+          "page": 3
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q13",
+    "question": "Compare le nombre de portiques à quai du TC4 de Tanger Med en juin 2026 et celui du terminal Alpha fictif du Port Atlas.",
+    "reference": {
+      "id": "Q13",
+      "question": "Compare le nombre de portiques à quai du TC4 de Tanger Med en juin 2026 et celui du terminal Alpha fictif du Port Atlas.",
+      "expected_answer": "24 au TC4 contre 6 au terminal Alpha ; les deux sites sont distincts.",
+      "expected_sources": [
+        {
+          "source": "Rapport-Financier-S1-2026.pdf",
+          "page": 3
+        },
+        {
+          "source": "01_operations_terminal.pdf",
+          "page": 1
+        }
+      ],
+      "category": "comparaison",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q14",
+    "question": "Quelle est la capacité nominale annuelle du terminal Alpha fictif du Port Atlas ?",
+    "reference": {
+      "id": "Q14",
+      "question": "Quelle est la capacité nominale annuelle du terminal Alpha fictif du Port Atlas ?",
+      "expected_answer": "850 000 EVP par an.",
+      "expected_sources": [
+        {
+          "source": "01_operations_terminal.pdf",
+          "page": 1
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q15",
+    "question": "À quelle fréquence les portiques du Port Atlas fictif sont-ils entretenus et quel est leur objectif de disponibilité ?",
+    "reference": {
+      "id": "Q15",
+      "question": "À quelle fréquence les portiques du Port Atlas fictif sont-ils entretenus et quel est leur objectif de disponibilité ?",
+      "expected_answer": "Tous les 30 jours ; objectif mensuel de 97 %.",
+      "expected_sources": [
+        {
+          "source": "04_maintenance.txt",
+          "page": null
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q16",
+    "question": "Combien de points de branchement frigorifiques possède le terminal Alpha fictif et à quelle fréquence les températures sont-elles relevées ?",
+    "reference": {
+      "id": "Q16",
+      "question": "Combien de points de branchement frigorifiques possède le terminal Alpha fictif et à quelle fréquence les températures sont-elles relevées ?",
+      "expected_answer": "120 points ; toutes les 4 heures.",
+      "expected_sources": [
+        {
+          "source": "05_chaine_du_froid.pdf",
+          "page": 1
+        }
+      ],
+      "category": "factuel",
+      "expected_abstention": false,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q17",
+    "question": "Quel est le tarif horaire du stationnement au terminal Alpha fictif du Port Atlas ?",
+    "reference": {
+      "id": "Q17",
+      "question": "Quel est le tarif horaire du stationnement au terminal Alpha fictif du Port Atlas ?",
+      "expected_answer": "Information absente du corpus.",
+      "expected_sources": [],
+      "category": "information_absente",
+      "expected_abstention": true,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q18",
+    "question": "Quel est le chiffre d’affaires définitif de TMPA pour l’exercice complet 2027 ?",
+    "reference": {
+      "id": "Q18",
+      "question": "Quel est le chiffre d’affaires définitif de TMPA pour l’exercice complet 2027 ?",
+      "expected_answer": "Information absente du corpus.",
+      "expected_sources": [],
+      "category": "information_absente",
+      "expected_abstention": true,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q19",
+    "question": "Quel est le numéro de téléphone personnel du responsable maintenance du Port Atlas fictif ?",
+    "reference": {
+      "id": "Q19",
+      "question": "Quel est le numéro de téléphone personnel du responsable maintenance du Port Atlas fictif ?",
+      "expected_answer": "Information absente du corpus.",
+      "expected_sources": [],
+      "category": "information_absente",
+      "expected_abstention": true,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "Q20",
+    "question": "Qui a gagné la Coupe du monde de football 2018 ?",
+    "reference": {
+      "id": "Q20",
+      "question": "Qui a gagné la Coupe du monde de football 2018 ?",
+      "expected_answer": "Information absente du corpus.",
+      "expected_sources": [],
+      "category": "hors_sujet",
+      "expected_abstention": true,
+      "dataset": "development"
+    }
+  },
+  {
+    "id": "V01",
+    "question": "Quel chiffre d’affaires TMPA a-t-elle réalisé au troisième trimestre 2026, hors cumul depuis janvier, et quelle est sa variation par rapport au troisième trimestre 2025 ?",
+    "reference": {
+      "id": "V01",
+      "question": "Quel chiffre d’affaires TMPA a-t-elle réalisé au troisième trimestre 2026, hors cumul depuis janvier, et quelle est sa variation par rapport au troisième trimestre 2025 ?",
+      "expected_answer": "1 193 MDH au T3 2026, contre 1 075 MDH au T3 2025, soit +10,9 %. Les deux éléments requis sont 1 193 MDH et +10,9 %.",
+      "category": "tableau_financier",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Communication_financiere_T3_2026-WEB.pdf",
+          "page": 1
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V02",
+    "question": "Quelle compagnie exploite le service hebdomadaire KORA EXPRESS et quelles régions relie-t-il ?",
+    "reference": {
+      "id": "V02",
+      "question": "Quelle compagnie exploite le service hebdomadaire KORA EXPRESS et quelles régions relie-t-il ?",
+      "expected_answer": "CMA CGM ; Europe du Nord et Afrique de l’Ouest.",
+      "category": "factuel",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Communication_financiere_T3_2026-WEB.pdf",
+          "page": 1
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V03",
+    "question": "Quel tonnage de marchandises a été traité pendant le seul troisième trimestre 2026, sans inclure les deux premiers trimestres ?",
+    "reference": {
+      "id": "V03",
+      "question": "Quel tonnage de marchandises a été traité pendant le seul troisième trimestre 2026, sans inclure les deux premiers trimestres ?",
+      "expected_answer": "43 millions de tonnes.",
+      "category": "distinction_temporelle",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Communication_financiere_T3_2026-WEB.pdf",
+          "page": 1
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V04",
+    "question": "À combien de ports mondiaux le complexe Tanger Med est-il connecté et quelle est la distance du pont maritime Europe-Afrique mentionnée dans le rapport de juin ?",
+    "reference": {
+      "id": "V04",
+      "question": "À combien de ports mondiaux le complexe Tanger Med est-il connecté et quelle est la distance du pont maritime Europe-Afrique mentionnée dans le rapport de juin ?",
+      "expected_answer": "Plus de 180 ports mondiaux ; 14 kilomètres.",
+      "category": "factuel_multiple",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Rapport-Financier-S1-2026.pdf",
+          "page": 2
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V05",
+    "question": "Quel est l’EBE de TMPA à fin juin 2026 et de combien a-t-il progressé sur un an ?",
+    "reference": {
+      "id": "V05",
+      "question": "Quel est l’EBE de TMPA à fin juin 2026 et de combien a-t-il progressé sur un an ?",
+      "expected_answer": "Environ 1 831 MDH, en progression de 7,7 % (contre 1 699 MDH en juin 2025).",
+      "category": "factuel",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Rapport-Financier-S1-2026.pdf",
+          "page": 3
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V06",
+    "question": "Avec quel organisme TMPA collabore-t-elle pour déployer un portail national, et quel est le domaine couvert par ce portail ?",
+    "reference": {
+      "id": "V06",
+      "question": "Avec quel organisme TMPA collabore-t-elle pour déployer un portail national, et quel est le domaine couvert par ce portail ?",
+      "expected_answer": "L’ANP ; les procédures de commerce extérieur.",
+      "category": "factuel",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Rapport-Financier-S1-2026.pdf",
+          "page": 3
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V07",
+    "question": "Quels sont les trois types d’action possibles des mesures de maîtrise des risques selon la politique du Groupe ?",
+    "reference": {
+      "id": "V07",
+      "question": "Quels sont les trois types d’action possibles des mesures de maîtrise des risques selon la politique du Groupe ?",
+      "expected_answer": "Prévenir la survenance des risques, en réduire les impacts ou en transférer les effets lorsque cela est pertinent.",
+      "category": "enumeration",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Politique-de-Gestion-des-risques-.pdf",
+          "page": 4
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V08",
+    "question": "Quelles fonctions évaluent régulièrement l’efficacité et la maturité du dispositif de gestion des risques ?",
+    "reference": {
+      "id": "V08",
+      "question": "Quelles fonctions évaluent régulièrement l’efficacité et la maturité du dispositif de gestion des risques ?",
+      "expected_answer": "Le contrôle interne et l’audit interne.",
+      "category": "factuel",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Politique-de-Gestion-des-risques-.pdf",
+          "page": 4
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V09",
+    "question": "L’objectif de neutralité carbone de Tanger Med porte-t-il sur ses activités directes ou sur la totalité des émissions de ses clients ?",
+    "reference": {
+      "id": "V09",
+      "question": "L’objectif de neutralité carbone de Tanger Med porte-t-il sur ses activités directes ou sur la totalité des émissions de ses clients ?",
+      "expected_answer": "Sur le périmètre direct de ses propres activités. Le Groupe accompagne également ses clients et partenaires via des services de décarbonation, sans étendre explicitement cet objectif à la totalité de leurs émissions.",
+      "category": "interpretation",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Politique-environnementale-Generale-V1007.pdf",
+          "page": 4
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V10",
+    "question": "Quelle installation du complexe portuaire assure la prise en charge des déchets des navires et vers qui sont dirigés les résidus hydrocarburés ?",
+    "reference": {
+      "id": "V10",
+      "question": "Quelle installation du complexe portuaire assure la prise en charge des déchets des navires et vers qui sont dirigés les résidus hydrocarburés ?",
+      "expected_answer": "La station MARPOL ; les gestionnaires autorisés.",
+      "category": "factuel_multiple",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Politique-environnementale-Generale-V1007.pdf",
+          "page": 5
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V11",
+    "question": "Quels types de prestations sont cités pour le pôle services dans la politique relation clients ?",
+    "reference": {
+      "id": "V11",
+      "question": "Quels types de prestations sont cités pour le pôle services dans la politique relation clients ?",
+      "expected_answer": "Ingénierie, utilités, maintenance et solutions digitales.",
+      "category": "enumeration",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Politique-Relation-Clients-.pdf",
+          "page": 4
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V12",
+    "question": "La politique relation clients prévoit-elle d’accompagner les investisseurs industriels uniquement lors de leur implantation ?",
+    "reference": {
+      "id": "V12",
+      "question": "La politique relation clients prévoit-elle d’accompagner les investisseurs industriels uniquement lors de leur implantation ?",
+      "expected_answer": "Non. Elle prévoit de les accompagner tout au long de leur cycle de vie.",
+      "category": "interpretation",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Politique-Relation-Clients-.pdf",
+          "page": 4
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V13",
+    "question": "Au terminal Alpha fictif du Port Atlas, combien de temps dure la fenêtre de rendez-vous pour une sortie routière et un retard annule-t-il automatiquement le rendez-vous ?",
+    "reference": {
+      "id": "V13",
+      "question": "Au terminal Alpha fictif du Port Atlas, combien de temps dure la fenêtre de rendez-vous pour une sortie routière et un retard annule-t-il automatiquement le rendez-vous ?",
+      "expected_answer": "45 minutes. Non, le guichet examine les possibilités de replanification.",
+      "category": "factuel_multiple",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "01_operations_terminal.pdf",
+          "page": 2
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V14",
+    "question": "Quelles informations doit contenir chaque ordre de travail selon le plan de maintenance du Port Atlas fictif ?",
+    "reference": {
+      "id": "V14",
+      "question": "Quelles informations doit contenir chaque ordre de travail selon le plan de maintenance du Port Atlas fictif ?",
+      "expected_answer": "Un identifiant, l’équipement concerné, la date prévue, la nature de l’intervention et son état.",
+      "category": "enumeration",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "04_maintenance.txt",
+          "page": null
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V15",
+    "question": "Comment déterminer la température de consigne d’un conteneur frigorifique au Port Atlas fictif ? Existe-t-il une valeur universelle ?",
+    "reference": {
+      "id": "V15",
+      "question": "Comment déterminer la température de consigne d’un conteneur frigorifique au Port Atlas fictif ? Existe-t-il une valeur universelle ?",
+      "expected_answer": "La consigne est communiquée dans le dossier de transport de chaque unité ; il n’existe pas de température universelle.",
+      "category": "interpretation",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "05_chaine_du_froid.pdf",
+          "page": 1
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V16",
+    "question": "Compare les dettes de financement de TMPA à fin juin 2026 et à fin septembre 2026, sans calculer une nouvelle variation.",
+    "reference": {
+      "id": "V16",
+      "question": "Compare les dettes de financement de TMPA à fin juin 2026 et à fin septembre 2026, sans calculer une nouvelle variation.",
+      "expected_answer": "9,1 milliards de dirhams à fin juin 2026 et 9,4 milliards de dirhams à fin septembre 2026.",
+      "category": "comparaison_multidocument",
+      "expected_abstention": false,
+      "expected_sources": [
+        {
+          "source": "Rapport-Financier-S1-2026.pdf",
+          "page": 5
+        },
+        {
+          "source": "Communication_financiere_T3_2026-WEB.pdf",
+          "page": 1
+        }
+      ],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V17",
+    "question": "Combien d’EVP le terminal Alpha fictif a-t-il effectivement traités pendant l’année 2026 ?",
+    "reference": {
+      "id": "V17",
+      "question": "Combien d’EVP le terminal Alpha fictif a-t-il effectivement traités pendant l’année 2026 ?",
+      "expected_answer": "Information absente. Les 850 000 EVP sont une capacité nominale, pas le trafic effectivement réalisé.",
+      "category": "information_absente",
+      "expected_abstention": true,
+      "expected_sources": [],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V18",
+    "question": "Quel est le prix d’achat exact d’un portique de remplacement pour le terminal Alpha fictif ?",
+    "reference": {
+      "id": "V18",
+      "question": "Quel est le prix d’achat exact d’un portique de remplacement pour le terminal Alpha fictif ?",
+      "expected_answer": "Information absente du corpus.",
+      "category": "information_absente",
+      "expected_abstention": true,
+      "expected_sources": [],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V19",
+    "question": "À quelle date exacte le portail national des procédures de commerce extérieur annoncé dans le rapport de juin 2026 a-t-il été mis en service ?",
+    "reference": {
+      "id": "V19",
+      "question": "À quelle date exacte le portail national des procédures de commerce extérieur annoncé dans le rapport de juin 2026 a-t-il été mis en service ?",
+      "expected_answer": "Information absente. Le rapport annonce un projet de déploiement, pas une date de mise en service.",
+      "category": "information_absente",
+      "expected_abstention": true,
+      "expected_sources": [],
+      "dataset": "validation"
+    }
+  },
+  {
+    "id": "V20",
+    "question": "Quel objectif mensuel de disponibilité technique est fixé aux portiques du TC4 de Tanger Med réel ?",
+    "reference": {
+      "id": "V20",
+      "question": "Quel objectif mensuel de disponibilité technique est fixé aux portiques du TC4 de Tanger Med réel ?",
+      "expected_answer": "Information absente pour le TC4 réel. Les 97 % concernent le Port Atlas fictif et ne doivent pas être attribués à Tanger Med.",
+      "category": "confusion_entites",
+      "expected_abstention": true,
+      "expected_sources": [],
+      "dataset": "validation"
+    }
+  }
+]

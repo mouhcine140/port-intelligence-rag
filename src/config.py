@@ -18,19 +18,18 @@ EMBEDDING_MODEL = os.getenv(
 
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "100"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "20"))
-TOP_K = int(os.getenv("TOP_K", "4"))
+TOP_K = int(os.getenv("TOP_K", "6"))
 
-DEFAULT_PROVIDER = os.getenv("DEFAULT_PROVIDER", "ollama")
 
 OLLAMA_BASE_URL = os.getenv(
     "OLLAMA_BASE_URL",
     "http://127.0.0.1:11434",
 )
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
-OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "2048"))
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
+OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "4096"))
 
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
-ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "")
 
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "500"))
-TEMPERATURE = float(os.getenv("TEMPERATURE", "0.1"))
+TEMPERATURE = float(os.getenv("TEMPERATURE", "0.0"))
+
+SEMANTIC_WEIGHT = float(os.getenv("SEMANTIC_WEIGHT", "0.25"))

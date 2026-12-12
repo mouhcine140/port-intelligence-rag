@@ -1,0 +1,17 @@
+PORT ATLAS — DOCUMENT FICTIF DE DÉMONSTRATION
+Plan de maintenance des équipements
+Version 1.0 | Décembre 2026
+
+Maintenance préventive
+Les 6 portiques du terminal Alpha font l’objet d’une maintenance préventive tous les 30 jours. Les interventions sont programmées avec le chef de quart afin de limiter les conflits avec les opérations. Le responsable maintenance tient un registre des interventions et des pièces remplacées.
+
+Chaque ordre de travail contient un identifiant, l’équipement concerné, la date prévue, la nature de l’intervention et son état. La remise à disposition est enregistrée après validation du responsable habilité. Les tâches reportées restent visibles dans le planning.
+
+Le stock de pièces est revu chaque semaine. Une demande de réapprovisionnement est associée à la référence de la pièce et à sa consommation observée. Aucun seuil de stock unique ne s’applique à toutes les pièces.
+
+Suivi de disponibilité
+L’objectif mensuel de disponibilité technique des portiques est de 97 %. Le calcul rapporte les heures disponibles aux heures planifiées, selon le périmètre défini par le service maintenance. Les heures d’arrêt sont classées par catégorie afin de distinguer les interventions préventives et les indisponibilités imprévues.
+
+Lorsqu’une anomalie récurrente est observée, le responsable ouvre une analyse de cause et documente les mesures retenues. Le suivi porte également sur les délais de clôture des ordres de travail.
+
+La revue mensuelle rapproche les données du registre et les événements enregistrés dans le système d’exploitation. Les corrections sont tracées avant la publication des indicateurs.

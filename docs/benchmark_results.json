@@ -1,0 +1,93 @@
+{
+  "method": "AI-assisted manual content and citation review; not independently human validated. Correct abstentions count as correct responses. Same eight-document corpus; holdout uses previously unused questions.",
+  "regression": {
+    "dataset": "regression_known_40",
+    "configuration": {
+      "generation_model": "qwen3:4b-instruct",
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "top_k": 6,
+      "semantic_weight": 0.25,
+      "chunk_size": 100,
+      "chunk_overlap": 20,
+      "num_ctx": 4096,
+      "temperature": 0.0,
+      "max_output_tokens": 500
+    },
+    "corpus_sha256": {
+      "01_operations_terminal.pdf": "fcb10eb3f1c3d32eec963966b5b193607d30cee57f3b19cdb72b3972b6a50cfd",
+      "04_maintenance.txt": "6c46381b0e52529ae82421261ef37936f04db006d83c3c850fed4fa6dfa0d910",
+      "05_chaine_du_froid.pdf": "c0b52439f1cf845e5bbc442a2395e7ac00766e69d8f6183b07e4762c1d953c71",
+      "Communication_financiere_T3_2026-WEB.pdf": "2d7828b0241be8806c365b459f9b7c6eb26c32c5f153e9f7e9d9436cb947f4da",
+      "Politique-Relation-Clients-.pdf": "daeff1a166ed994f6d5784a469b947a427db32ecc7ab6b3d4255141b7425c942",
+      "Politique-de-Gestion-des-risques-.pdf": "9bb77c44f0a6ecb611521d0ef7fea9a83e481af17e0b9050e4d42db048eb1268",
+      "Politique-environnementale-Generale-V1007.pdf": "f475dbd0b9d59418971b42e0cca950eeb10468f6ed3f7131c04f5b98bbfe137d",
+      "Rapport-Financier-S1-2026.pdf": "a67232305f013a04586676f334c2f3aff634a00b7c1d642fcc5d177e7ed086a3"
+    },
+    "indexed_chunks": 380,
+    "completed": 40,
+    "errors": 0,
+    "answered": 31,
+    "citation_presence": 31,
+    "justified_abstentions": 8,
+    "false_abstentions": 1,
+    "average_latency": 9.63699235007589,
+    "manual_accuracy": 0.95,
+    "note": "Citation presence is not citation validity. Manual review required.",
+    "same_retrieved_passages_as_replay": 40,
+    "average_generation_time": 8.478760893722939,
+    "average_retrieval_time": 1.1564498615996854,
+    "correct": 38,
+    "partial": 1,
+    "incorrect": 1,
+    "fully_supported_or_correct_abstention": 36
+  },
+  "holdout": {
+    "dataset": "holdout_new_16",
+    "configuration": {
+      "generation_model": "qwen3:4b-instruct",
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "top_k": 6,
+      "semantic_weight": 0.25,
+      "chunk_size": 100,
+      "chunk_overlap": 20,
+      "num_ctx": 4096,
+      "temperature": 0.0,
+      "max_output_tokens": 500
+    },
+    "corpus_sha256": {
+      "01_operations_terminal.pdf": "fcb10eb3f1c3d32eec963966b5b193607d30cee57f3b19cdb72b3972b6a50cfd",
+      "04_maintenance.txt": "6c46381b0e52529ae82421261ef37936f04db006d83c3c850fed4fa6dfa0d910",
+      "05_chaine_du_froid.pdf": "c0b52439f1cf845e5bbc442a2395e7ac00766e69d8f6183b07e4762c1d953c71",
+      "Communication_financiere_T3_2026-WEB.pdf": "2d7828b0241be8806c365b459f9b7c6eb26c32c5f153e9f7e9d9436cb947f4da",
+      "Politique-Relation-Clients-.pdf": "daeff1a166ed994f6d5784a469b947a427db32ecc7ab6b3d4255141b7425c942",
+      "Politique-de-Gestion-des-risques-.pdf": "9bb77c44f0a6ecb611521d0ef7fea9a83e481af17e0b9050e4d42db048eb1268",
+      "Politique-environnementale-Generale-V1007.pdf": "f475dbd0b9d59418971b42e0cca950eeb10468f6ed3f7131c04f5b98bbfe137d",
+      "Rapport-Financier-S1-2026.pdf": "a67232305f013a04586676f334c2f3aff634a00b7c1d642fcc5d177e7ed086a3"
+    },
+    "indexed_chunks": 380,
+    "completed": 16,
+    "errors": 0,
+    "answered": 11,
+    "citation_presence": 11,
+    "justified_abstentions": 4,
+    "false_abstentions": 1,
+    "average_latency": 33.7616663673125,
+    "manual_accuracy": 0.9375,
+    "note": "Citation presence is not citation validity. Manual review required.",
+    "average_generation_time": 25.873245156315534,
+    "average_retrieval_time": 7.823062179815679,
+    "correct": 15,
+    "partial": 0,
+    "incorrect": 1,
+    "fully_supported_or_correct_abstention": 15
+  },
+  "streamlit_smoke": {
+    "correct": 4,
+    "incorrect": 1,
+    "note": "Five informal checks including two targeted reformulations; not an independent benchmark."
+  },
+  "unit_tests": {
+    "passed": 27,
+    "warnings": 5
+  }
+}

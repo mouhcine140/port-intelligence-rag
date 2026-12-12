@@ -4,18 +4,10 @@ import streamlit as st
 from src.config import (
     DOCUMENTS_DIR,
     OLLAMA_MODEL,
-    ANTHROPIC_MODEL,
-    ANTHROPIC_API_KEY,
-    DEFAULT_PROVIDER,
 )
-from src.document_loader import load_document
-from src.chunker import TextChunker
 from src.embeddings import EmbeddingModel, contextual_text
-from src.vector_store import VectorStore
-from src.retriever import Retriever
-from src.rag_pipeline import RAGPipeline
 from src.providers.ollama import OllamaProvider
-from src.providers.claude import ClaudeProvider
+from src.grounded import build_grounded_index, create_grounded_pipeline
 
 
 st.set_page_config(
@@ -26,26 +18,262 @@ st.set_page_config(
 
 
 
-st.markdown(
-    """
-    <style>
-        div[data-testid="stExpander"] summary {
-            min-height: 28px;
-            padding: 4px 10px;
-        }
+st.markdown("""
+<style>
+    .block-container {
+        max-width: 1100px;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
 
-        div[data-testid="stExpander"] summary p {
-            font-size: 12px;
-            color: #64748b;
-        }
+    [data-testid="stSidebar"] {
+        background-color: #eef2f7;
+    }
 
-        div[data-testid="stExpander"] {
-            margin-bottom: 0;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+    [data-testid="stSidebar"] h2 {
+        color: #10243e;
+        font-size: 1.25rem;
+    }
+
+    [data-testid="stSidebar"] h3 {
+        color: #10243e;
+        font-size: 1rem;
+    }
+
+    [data-testid="stSidebar"] .stButton button {
+        border-radius: 8px;
+        min-height: 40px;
+    }
+
+    [data-testid="stMetric"] {
+        background: #ffffff;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #dce4ed;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.6rem;
+        color: #10243e;
+    }
+
+    [data-testid="stChatMessage"] {
+        border-radius: 12px;
+        padding: 14px;
+    }
+
+    [data-testid="stExpander"] {
+        border: 1px solid #dce4ed;
+        border-radius: 10px;
+    }
+
+    [data-testid="stExpander"] summary p {
+        font-size: 13px;
+    }
+
+    [data-testid="stDeployButton"] {
+        display: none;
+    }
+
+    .port-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 3.5rem;
+        box-sizing: border-box;
+        background: #10243e;
+        color: white;
+        padding: 0 5rem 0 3.5rem;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+        z-index: 99990;
+        pointer-events: none;
+    }
+
+    .port-brand {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .port-private {
+        color: #dbeafe;
+        font-size: 12px;
+    }
+
+    .port-welcome {
+        text-align: center;
+        padding: 12vh 0 8vh;
+    }
+
+    .port-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf0f6;
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        font-size: 38px;
+    }
+
+    .port-title {
+        color: #10243e;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        margin-top: 18px;
+    }
+
+    .port-subtitle {
+        color: #64748b;
+        font-size: 16px;
+        margin-top: 8px;
+    }
+
+    .block-container {
+        padding-top: 5rem !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent !important;
+        z-index: 99991 !important;
+        pointer-events: none;
+    }
+
+    [data-testid="stHeader"] button {
+        pointer-events: auto;
+        color: white !important;
+    }
+
+    [data-testid="stHeader"] svg {
+        fill: white;
+        color: white;
+    }
+
+    [data-testid="stToolbar"] {
+        pointer-events: auto;
+    }
+
+    .stAppDeployButton,
+    [data-testid="stAppDeployButton"],
+    [data-testid="stDeployButton"] {
+        display: none !important;
+    }
+
+    [data-testid="stSidebarHeader"] {
+        padding-top: 3.5rem;
+    }
+
+    [data-testid="stSidebar"] {
+        border-right: 1px solid #dce4ed;
+    }
+
+    .port-welcome {
+        text-align: center;
+        padding: 10vh 0 8vh;
+    }
+
+
+    /* Sidebar toggle styling */
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="collapsedControl"],
+    [data-testid="stExpandSidebarButton"],
+    [data-testid="stSidebarCollapseButton"] {
+        z-index: 99999 !important;
+        pointer-events: auto !important;
+        color: #ffffff !important;
+        border-radius: 8px !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] button,
+    [data-testid="collapsedControl"] button,
+    [data-testid="stExpandSidebarButton"],
+    [data-testid="stSidebarCollapseButton"],
+    [data-testid="stSidebarCollapseButton"] button {
+        background-color: #315575 !important;
+        color: #ffffff !important;
+        border-radius: 8px !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] svg,
+    [data-testid="collapsedControl"] svg,
+    [data-testid="stExpandSidebarButton"] svg,
+    [data-testid="stSidebarCollapseButton"] svg {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] span,
+    [data-testid="stExpandSidebarButton"] span,
+    [data-testid="stSidebarCollapseButton"] span {
+        color: #ffffff !important;
+    }
+
+
+    /* Compact answer details */
+
+    [data-testid="stExpander"] {
+        border-radius: 6px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    [data-testid="stExpander"] summary {
+        min-height: 26px !important;
+        padding: 4px 8px !important;
+    }
+
+    [data-testid="stExpander"] summary p {
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        color: #64748b !important;
+        line-height: 1.3 !important;
+    }
+
+    [data-testid="stExpander"] summary svg {
+        width: 13px !important;
+        height: 13px !important;
+    }
+
+    [data-testid="stExpanderDetails"] {
+        padding: 8px 10px !important;
+    }
+
+    [data-testid="stExpander"]
+    [data-testid="stCaptionContainer"] p {
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
+
+    [data-testid="stExpander"]
+    [data-testid="stText"] {
+        font-size: 12px !important;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    [data-testid="stExpander"] pre {
+        font-size: 12px !important;
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    [data-testid="stExpander"] hr {
+        margin: 6px 0 !important;
+        opacity: 0.35;
+    }
+
+    [data-testid="stChatMessage"]
+    [data-testid="stVerticalBlock"] {
+        gap: 0.4rem !important;
+    }
+
+</style>
+""", unsafe_allow_html=True)
 
 @st.cache_resource
 def get_embedding_model():
@@ -53,23 +281,7 @@ def get_embedding_model():
 
 
 def build_index(paths, model):
-    pages = []
-
-    for path in paths:
-        pages.extend(load_document(path))
-
-    chunker = TextChunker(model.tokenizer)
-    chunks = chunker.split_documents(pages)
-
-    if not chunks:
-        raise ValueError("No text found in the documents")
-
-    vectors = model.encode([contextual_text(c) for c in chunks])
-
-    store = VectorStore()
-    store.build(chunks, vectors)
-
-    return store
+    return build_grounded_index(paths, model)
 
 
 def index_uploaded_files(files, model):
@@ -95,72 +307,69 @@ def index_uploaded_files(files, model):
 def display_result(result):
     st.markdown(result["answer"])
 
-    st.caption(
-        f"Retrieval: {result['retrieval_time']:.2f}s"
-        f"  |  Generation: {result['generation_time']:.2f}s"
-        f"  |  Total: {result['latency']:.2f}s"
-    )
-
     if result["abstained"]:
         st.info("Insufficient documentary information")
 
     elif not result["sources"]:
-        st.warning("The model did not provide citations.")
+        st.caption("No citations provided by the model.")
 
-    col1, col2 = st.columns(2)
+    if result["sources"] and not result["abstained"]:
+        count = len(result["sources"])
 
-    with col1:
-        if result["sources"]:
-            count = len(result["sources"])
+        with st.expander(
+            f"Cited sources ({count})",
+            expanded=False,
+        ):
+            for source in result["sources"]:
+                display_source(source)
 
-            with st.expander(
-                f"Cited sources ({count})",
-                expanded=False,
-            ):
-                for source in result["sources"]:
-                    display_source(source)
+    with st.expander(
+        "Technical details",
+        expanded=False,
+    ):
+        st.caption(
+            f"Retrieval: {result['retrieval_time']:.2f}s"
+            f"  |  Generation: {result['generation_time']:.2f}s"
+            f"  |  Total: {result['latency']:.2f}s"
+        )
 
-    with col2:
-        if result["retrieved_sources"]:
-            count = len(result["retrieved_sources"])
+        count = len(result["retrieved_sources"])
+        st.caption(f"Retrieved passages ({count})")
 
-            with st.expander(
-                f"Retrieved passages ({count})",
-                expanded=False,
-            ):
-                for source in result["retrieved_sources"]:
-                    display_source(source)
+        for source in result["retrieved_sources"]:
+            display_source(source, technical=True)
 
 
-def display_source(source):
-    st.markdown(
-        f"**[{source['id']}] {source['source']}**"
+
+def display_source(source, technical=False):
+    st.caption(
+        f"[{source['id']}] {source['source']}"
     )
+
+    metadata = []
 
     if source["page"] is not None:
-        st.caption(f"Page: {source['page']}")
+        metadata.append(f"Page {source['page']}")
 
-    st.caption(
-        f"Similarity score: {source['score']:.4f}"
-    )
+    if technical:
+        metadata.append(
+            f"Retrieval score: {source['score']:.4f}"
+        )
+
+    if metadata:
+        st.caption(" | ".join(metadata))
 
     st.text(source["text"])
     st.divider()
 
 
-st.markdown(
-    """
-    <div style="text-align: center; padding: 15px 0 25px;">
-        <h1 style="margin-bottom: 5px; padding-bottom: 0;">
-            ⚓ Port Intelligence RAG
-        </h1>
-        <p style="font-size: 14px; color: #64748b;">
-            Intelligent document assistant — Local and Cloud
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+
+st.markdown("""
+<div class="port-header">
+    <span class="port-brand">⚓ Port Intelligence</span>
+    <span class="port-private">Local workspace</span>
+</div>
+""", unsafe_allow_html=True)
 
 with st.spinner("Loading embedding model..."):
     model = get_embedding_model()
@@ -177,36 +386,6 @@ if "documents" not in st.session_state:
 
 
 with st.sidebar:
-    st.header("Configuration")
-
-    provider_name = st.selectbox(
-        "Generation model",
-        ["ollama", "claude"],
-        index=1 if DEFAULT_PROVIDER == "claude" else 0,
-        format_func=lambda name: (
-            f"Local — {OLLAMA_MODEL}"
-            if name == "ollama"
-            else f"Cloud — {ANTHROPIC_MODEL}"
-        ),
-    )
-
-    cloud_allowed = False
-
-    if provider_name == "ollama":
-        st.success("Local processing")
-
-    else:
-        st.info("Cloud processing")
-
-        if not ANTHROPIC_API_KEY:
-            st.warning("Anthropic API key is missing.")
-
-        cloud_allowed = st.checkbox(
-            "Allow sending retrieved passages "
-            "and questions to Anthropic"
-        )
-
-    st.divider()
     st.header("Knowledge base")
 
     uploaded_files = st.file_uploader(
@@ -268,29 +447,35 @@ with st.sidebar:
             st.error(f"Indexing failed: {error}")
 
     st.divider()
-    st.subheader("Indexed documents")
+    st.subheader("Documents")
 
-    for name in st.session_state.documents:
-        st.text(name)
+    if st.session_state.documents:
+        for name in st.session_state.documents:
+            st.text(name)
+    else:
+        st.caption("No documents loaded")
 
-    if st.session_state.store is not None:
-        st.metric(
-            "Indexed chunks",
-            len(st.session_state.store.chunks),
-        )
+    st.divider()
 
     if st.button(
-        "Clear conversation",
+        "New conversation",
         use_container_width=True,
     ):
         st.session_state.messages = []
 
 
-if st.session_state.store is None:
-    st.info(
-        "Upload documents or load the demo corpus "
-        "to start asking questions."
-    )
+welcome_placeholder = st.empty()
+
+if not st.session_state.messages:
+    welcome_placeholder.markdown("""
+    <div class="port-welcome">
+        <div class="port-logo">⚓</div>
+        <div class="port-title">Port Intelligence RAG</div>
+        <div class="port-subtitle">
+            Your intelligent document assistant
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 for message in st.session_state.messages:
@@ -299,28 +484,23 @@ for message in st.session_state.messages:
             st.markdown(message["content"])
 
         else:
-            st.caption(message["model"])
             display_result(message["result"])
 
 
 ready = st.session_state.store is not None
 
-if provider_name == "claude":
-    ready = (
-        ready
-        and bool(ANTHROPIC_API_KEY)
-        and bool(ANTHROPIC_MODEL)
-        and cloud_allowed
-    )
-
-
 question = st.chat_input(
-    "Ask a question about your documents...",
+    (
+        "Ask a question about your documents..."
+        if ready else
+        "Upload documents or load the demo corpus first"
+    ),
     disabled=not ready,
 )
 
 
 if question and question.strip():
+    welcome_placeholder.empty()
 
     st.session_state.messages.append({
         "role": "user",
@@ -333,25 +513,15 @@ if question and question.strip():
     with st.chat_message("assistant"):
 
         try:
-            if provider_name == "ollama":
-                provider = OllamaProvider()
-                model_name = OLLAMA_MODEL
+            provider = OllamaProvider()
+            model_name = OLLAMA_MODEL
 
-            else:
-                provider = ClaudeProvider()
-                model_name = ANTHROPIC_MODEL
 
-            retriever = Retriever(
-                model,
-                st.session_state.store,
-            )
-
-            rag = RAGPipeline(retriever, provider)
+            rag = create_grounded_pipeline(st.session_state.store, provider)
 
             with st.spinner("Searching documents..."):
                 result = rag.ask(question)
 
-            st.caption(model_name)
             display_result(result)
 
             st.session_state.messages.append({
