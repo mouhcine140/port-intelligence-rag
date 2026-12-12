@@ -31,3 +31,12 @@ class EmbeddingModel:
             raise ValueError("Empty question")
 
         return self.encode([question])[0]
+
+def contextual_text(chunk):
+    from pathlib import Path
+    import re
+
+    title = Path(chunk.source).stem
+    title = re.sub(r"[-_]+", " ", title)
+
+    return f"Document : {title}. {chunk.text}"
