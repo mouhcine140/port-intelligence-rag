@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, audit-correctif]
+    branches: [main, audit-correctif, final-polish]
   pull_request:
 
 jobs:
@@ -44,6 +44,7 @@ jobs:
       - name: Download the embedding model
         run: python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
       - name: Run tests that need the model, then the evaluation
+        shell: bash
         run: |
           python -m pytest -q -m model
           python -m evaluation.run --dataset demo | tee -a "$GITHUB_STEP_SUMMARY"

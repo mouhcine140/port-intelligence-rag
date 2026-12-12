@@ -57,7 +57,7 @@ def extract_tables(page) -> list[str]:
     return sentences
 
 
-def structured_blocks(page):
+def _structured_blocks(page):
     blocks = []
     seen = set()
     for b in page.get_text("blocks", sort=True):
@@ -72,6 +72,7 @@ def structured_blocks(page):
     # Recognize a six-column financial comparison template by its actual
     # extracted headers and values. No financial values are hard-coded.
     out = []
+    reconstructed = False
     i = 0
     while i < len(blocks):
         group = clean_text(blocks[i])
@@ -98,11 +99,16 @@ def structured_blocks(page):
                     f"{label} : cumul à fin septembre {current} : {values[1]} ; "
                     f"cumul à fin septembre {previous} : {values[3]} ; variation : {values[5]}."
                 )
+                reconstructed = True
                 i += 4
                 continue
         out.append(clean_text(blocks[i]))
         i += 1
-    return out
+    return out, reconstructed
+
+
+def structured_blocks(page):
+    return _structured_blocks(page)[0]
 
 def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
@@ -135,11 +141,21 @@ def table_rows(text):
 
 
 def financial_page_units(page) -> list[str]:
-    """Preserve financial layout and reconstruct only recognized table templates."""
-    units = structured_blocks(page)
-    for row in table_rows(page.get_text()):
-        if normalize(row) not in {normalize(unit) for unit in units}:
+    """Preserve layout and extract tables using a recognized template or generic fallback."""
+    units, reconstructed = _structured_blocks(page)
+    rows = table_rows(page.get_text())
+
+    # Avoid an ambiguous generic reconstruction of a recognized template.
+    if not reconstructed and not rows:
+        rows = extract_tables(page)
+
+    seen = {normalize(unit) for unit in units}
+    for row in rows:
+        normalized = normalize(row)
+        if normalized not in seen:
             units.append(row)
+            seen.add(normalized)
+
     return units or [clean_text(page.get_text())]
 
 

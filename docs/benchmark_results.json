@@ -1,10 +1,10 @@
 {
-  "method": "Relecture sémantique assistée par IA, non indépendante, des réponses, références et passages cités. Les abstentions attendues comptent comme correctes. Une réponse partielle ne compte pas comme correcte. La justification complète requiert une réponse correcte et des passages cités qui soutiennent ses affirmations essentielles, ou une abstention attendue. Les deux jeux ont déjà été utilisés avant la refonte.",
+  "method": "Relecture des réponses, références et passages cités assistée par IA, non indépendante. Les abstentions attendues comptent comme correctes ; les réponses partielles ne comptent pas comme correctes. La justification complète exige que toutes les affirmations substantielles soient étayées par les passages cités, ou une abstention attendue. Les deux jeux ont déjà été utilisés avant cette correction ; il s’agit d’un contrôle de non-régression.",
   "environment": "MacBook Pro M1 8 Go, Python 3.11, Ollama local",
   "unit_tests": {
-    "passed": 43,
+    "passed": 44,
     "warnings": 7,
-    "seconds": 6.38
+    "seconds": 5.94
   },
   "streamlit_smoke": {
     "corpus": "demo",
@@ -14,13 +14,15 @@
       18.27,
       10.7,
       6.76
-    ]
+    ],
+    "scope": "Version précédente, 402 chunks ; non rejoué après modification du parseur."
   },
   "docker_validated": false,
   "ci_validated": false,
   "datasets": {
     "regression": {
-      "date": "2026-12-12T18:42:59",
+      "dataset": "regression",
+      "date": "2026-12-12T20:26:53",
       "configuration": {
         "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
         "chunk_size": 100,
@@ -44,7 +46,7 @@
         "Politique-environnementale-Generale-V1007.pdf": "f475dbd0b9d59418971b42e0cca950eeb10468f6ed3f7131c04f5b98bbfe137d",
         "Rapport-Financier-S1-2026.pdf": "a67232305f013a04586676f334c2f3aff634a00b7c1d642fcc5d177e7ed086a3"
       },
-      "chunks": 402,
+      "chunks": 496,
       "questions": 40,
       "skipped_questions": [],
       "retrieval": {
@@ -57,16 +59,16 @@
           "abstentions_avant_llm": "0/8"
         },
         "Lexicale seule (TF-IDF)": {
-          "recall@1": 0.71875,
+          "recall@1": 0.6875,
           "recall@3": 0.9375,
           "recall@6": 1.0,
           "recall_contexte": 0.65625,
-          "mrr@10": 0.84375,
+          "mrr@10": 0.828125,
           "abstentions_avant_llm": "3/8"
         },
         "Hybride 0,25 / 0,75": {
           "recall@1": 0.6875,
-          "recall@3": 0.96875,
+          "recall@3": 0.953125,
           "recall@6": 1.0,
           "recall_contexte": 1.0,
           "mrr@10": 0.8411458333333334,
@@ -74,7 +76,7 @@
         },
         "+ pénalité chunks courts": {
           "recall@1": 0.8125,
-          "recall@3": 1.0,
+          "recall@3": 0.984375,
           "recall@6": 1.0,
           "recall_contexte": 1.0,
           "mrr@10": 0.9114583333333334,
@@ -82,7 +84,7 @@
         },
         "+ voisins (version finale)": {
           "recall@1": 0.8125,
-          "recall@3": 1.0,
+          "recall@3": 0.984375,
           "recall@6": 1.0,
           "recall_contexte": 1.0,
           "mrr@10": 0.9114583333333334,
@@ -99,20 +101,21 @@
         "couverture_numerique_reference": "16/17",
         "couverture_pages_attendues": 1.0,
         "toutes_pages_attendues_citees": "31/31",
-        "latence_moyenne_s": 23.158148263551265,
-        "generation_moyenne_s": 16.59188093955163,
-        "retrieval_moyenne_s": 6.5286626864268325,
+        "latence_moyenne_s": 8.803863694828033,
+        "generation_moyenne_s": 8.08219667510275,
+        "retrieval_moyenne_s": 0.7199920646518876,
         "manual_accuracy": null,
         "manual_supported_accuracy": null,
         "note": "Automatic diagnostics only; semantic correctness and citation support require review."
       },
+      "complete": true,
       "review": {
         "correct": 38,
         "partial": 1,
         "incorrect": 1,
-        "fully_supported_or_correct_abstention": 36,
+        "fully_supported_or_correct_abstention": 35,
         "accuracy": 0.95,
-        "supported_accuracy": 0.9,
+        "supported_accuracy": 0.875,
         "records": [
           {
             "id": "Q01",
@@ -171,8 +174,8 @@
           {
             "id": "Q10",
             "correctness": "correct",
-            "fully_supported_or_correct_abstention": true,
-            "note": "Réponse conforme à la question et passages cités suffisants."
+            "fully_supported_or_correct_abstention": false,
+            "note": "Réponse non correcte au sens de la justification intégrale : le non est exact, mais la conclusion selon laquelle les indicateurs seront définis est plus catégorique que le passage, qui dit pourront. Exactitude du contenu principal conservée."
           },
           {
             "id": "Q11",
@@ -214,31 +217,31 @@
             "id": "Q17",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "Q18",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "Q19",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "Q20",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "V01",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Le montant de comparaison 2025 est facultatif ; les deux éléments demandés sont exacts."
+            "note": "Le montant de comparaison 2025 est facultatif ; les deux éléments requis sont exacts. Faux négatif du diagnostic numérique."
           },
           {
             "id": "V02",
@@ -268,7 +271,7 @@
             "id": "V06",
             "correctness": "incorrect",
             "fully_supported_or_correct_abstention": false,
-            "note": "Refus injustifié malgré information disponible dans le contexte."
+            "note": "Refus injustifié malgré la réponse explicite dans le premier passage récupéré."
           },
           {
             "id": "V07",
@@ -334,32 +337,33 @@
             "id": "V17",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "V18",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "V19",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "V20",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           }
         ]
       },
-      "median_latency_s": 22.55241795850452
+      "median_latency_s": 9.032547707989579
     },
     "holdout": {
-      "date": "2026-12-12T19:04:22",
+      "dataset": "holdout",
+      "date": "2026-12-12T20:33:15",
       "configuration": {
         "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
         "chunk_size": 100,
@@ -383,7 +387,7 @@
         "Politique-environnementale-Generale-V1007.pdf": "f475dbd0b9d59418971b42e0cca950eeb10468f6ed3f7131c04f5b98bbfe137d",
         "Rapport-Financier-S1-2026.pdf": "a67232305f013a04586676f334c2f3aff634a00b7c1d642fcc5d177e7ed086a3"
       },
-      "chunks": 402,
+      "chunks": 496,
       "questions": 16,
       "skipped_questions": [],
       "retrieval": {
@@ -438,13 +442,14 @@
         "couverture_numerique_reference": "2/3",
         "couverture_pages_attendues": 1.0,
         "toutes_pages_attendues_citees": "11/11",
-        "latence_moyenne_s": 12.808671182310718,
-        "generation_moyenne_s": 10.678352638064098,
-        "retrieval_moyenne_s": 2.1268759217455226,
+        "latence_moyenne_s": 8.371943833373734,
+        "generation_moyenne_s": 7.988715687626609,
+        "retrieval_moyenne_s": 0.38222294787374267,
         "manual_accuracy": null,
         "manual_supported_accuracy": null,
         "note": "Automatic diagnostics only; semantic correctness and citation support require review."
       },
+      "complete": true,
       "review": {
         "correct": 15,
         "partial": 0,
@@ -463,7 +468,7 @@
             "id": "H02",
             "correctness": "incorrect",
             "fully_supported_or_correct_abstention": false,
-            "note": "Refus injustifié malgré la liaison ferroviaire dans le premier passage."
+            "note": "Refus injustifié malgré la réponse explicite dans le premier passage récupéré."
           },
           {
             "id": "H03",
@@ -529,29 +534,70 @@
             "id": "H13",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "H14",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "H15",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           },
           {
             "id": "H16",
             "correctness": "correct",
             "fully_supported_or_correct_abstention": true,
-            "note": "Abstention attendue."
+            "note": "Abstention attendue selon la référence du benchmark."
           }
         ]
       },
-      "median_latency_s": 10.25421470850415
+      "median_latency_s": 7.88167466649611
     }
+  },
+  "ci_validation": {
+    "previous_main_commit": "18ef8cd",
+    "previous_main_status": "success",
+    "current_snapshot_status": "pending_at_documentation_update",
+    "scope": "Lint, tests et retrieval sur corpus fictif uniquement ; pas de génération Qwen3, corpus complet ni Docker. Voir le badge CI pour le statut courant."
+  },
+  "retrieval_profile": {
+    "chunks": 496,
+    "documents": 8,
+    "queries": 5,
+    "repetitions_per_query": 3,
+    "model_warmed_up": true,
+    "ollama_generation_included": false,
+    "index_build_included": false,
+    "threads": [
+      {
+        "threads": 4,
+        "embedding_median_ms": 10.46,
+        "tfidf_median_ms": 0.6,
+        "retrieval_median_ms": 11.35,
+        "retrieval_mean_ms": 11.36,
+        "retrieval_max_ms": 12.55
+      },
+      {
+        "threads": 1,
+        "embedding_median_ms": 8.74,
+        "tfidf_median_ms": 0.55,
+        "retrieval_median_ms": 9.52,
+        "retrieval_mean_ms": 9.91,
+        "retrieval_max_ms": 13.31
+      },
+      {
+        "threads": 2,
+        "embedding_median_ms": 9.44,
+        "tfidf_median_ms": 0.55,
+        "retrieval_median_ms": 10.02,
+        "retrieval_mean_ms": 10.28,
+        "retrieval_max_ms": 11.63
+      }
+    ]
   }
 }

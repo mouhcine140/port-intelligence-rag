@@ -1,0 +1,557 @@
+{
+  "method": "Relecture sémantique assistée par IA, non indépendante, des réponses, références et passages cités. Les abstentions attendues comptent comme correctes. Une réponse partielle ne compte pas comme correcte. La justification complète requiert une réponse correcte et des passages cités qui soutiennent ses affirmations essentielles, ou une abstention attendue. Les deux jeux ont déjà été utilisés avant la refonte.",
+  "environment": "MacBook Pro M1 8 Go, Python 3.11, Ollama local",
+  "unit_tests": {
+    "passed": 43,
+    "warnings": 7,
+    "seconds": 6.38
+  },
+  "streamlit_smoke": {
+    "corpus": "demo",
+    "passed": 3,
+    "total": 3,
+    "latencies_s": [
+      18.27,
+      10.7,
+      6.76
+    ]
+  },
+  "docker_validated": false,
+  "ci_validated": false,
+  "datasets": {
+    "regression": {
+      "date": "2026-12-12T18:42:59",
+      "configuration": {
+        "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "chunk_size": 100,
+        "chunk_overlap": 20,
+        "extract_tables": true,
+        "top_k": 6,
+        "semantic_weight": 0.25,
+        "min_score": 0.25,
+        "generation_model": "qwen3:4b-instruct",
+        "num_ctx": 4096,
+        "temperature": 0.0,
+        "max_output_tokens": 500
+      },
+      "corpus_sha256": {
+        "01_operations_terminal.pdf": "fcb10eb3f1c3d32eec963966b5b193607d30cee57f3b19cdb72b3972b6a50cfd",
+        "04_maintenance.txt": "6c46381b0e52529ae82421261ef37936f04db006d83c3c850fed4fa6dfa0d910",
+        "05_chaine_du_froid.pdf": "c0b52439f1cf845e5bbc442a2395e7ac00766e69d8f6183b07e4762c1d953c71",
+        "Communication_financiere_T3_2026-WEB.pdf": "2d7828b0241be8806c365b459f9b7c6eb26c32c5f153e9f7e9d9436cb947f4da",
+        "Politique-Relation-Clients-.pdf": "daeff1a166ed994f6d5784a469b947a427db32ecc7ab6b3d4255141b7425c942",
+        "Politique-de-Gestion-des-risques-.pdf": "9bb77c44f0a6ecb611521d0ef7fea9a83e481af17e0b9050e4d42db048eb1268",
+        "Politique-environnementale-Generale-V1007.pdf": "f475dbd0b9d59418971b42e0cca950eeb10468f6ed3f7131c04f5b98bbfe137d",
+        "Rapport-Financier-S1-2026.pdf": "a67232305f013a04586676f334c2f3aff634a00b7c1d642fcc5d177e7ed086a3"
+      },
+      "chunks": 402,
+      "questions": 40,
+      "skipped_questions": [],
+      "retrieval": {
+        "Sémantique seule (MiniLM)": {
+          "recall@1": 0.71875,
+          "recall@3": 0.921875,
+          "recall@6": 1.0,
+          "recall_contexte": 1.0,
+          "mrr@10": 0.8385416666666666,
+          "abstentions_avant_llm": "0/8"
+        },
+        "Lexicale seule (TF-IDF)": {
+          "recall@1": 0.71875,
+          "recall@3": 0.9375,
+          "recall@6": 1.0,
+          "recall_contexte": 0.65625,
+          "mrr@10": 0.84375,
+          "abstentions_avant_llm": "3/8"
+        },
+        "Hybride 0,25 / 0,75": {
+          "recall@1": 0.6875,
+          "recall@3": 0.96875,
+          "recall@6": 1.0,
+          "recall_contexte": 1.0,
+          "mrr@10": 0.8411458333333334,
+          "abstentions_avant_llm": "0/8"
+        },
+        "+ pénalité chunks courts": {
+          "recall@1": 0.8125,
+          "recall@3": 1.0,
+          "recall@6": 1.0,
+          "recall_contexte": 1.0,
+          "mrr@10": 0.9114583333333334,
+          "abstentions_avant_llm": "0/8"
+        },
+        "+ voisins (version finale)": {
+          "recall@1": 0.8125,
+          "recall@3": 1.0,
+          "recall@6": 1.0,
+          "recall_contexte": 1.0,
+          "mrr@10": 0.9114583333333334,
+          "abstentions_avant_llm": "0/8"
+        }
+      },
+      "answers": {
+        "questions": 40,
+        "errors": 0,
+        "answered": 31,
+        "abstentions_correctes": "8/8",
+        "refus_injustifies": "1/32",
+        "presence_citations": "31/31",
+        "couverture_numerique_reference": "16/17",
+        "couverture_pages_attendues": 1.0,
+        "toutes_pages_attendues_citees": "31/31",
+        "latence_moyenne_s": 23.158148263551265,
+        "generation_moyenne_s": 16.59188093955163,
+        "retrieval_moyenne_s": 6.5286626864268325,
+        "manual_accuracy": null,
+        "manual_supported_accuracy": null,
+        "note": "Automatic diagnostics only; semantic correctness and citation support require review."
+      },
+      "review": {
+        "correct": 38,
+        "partial": 1,
+        "incorrect": 1,
+        "fully_supported_or_correct_abstention": 36,
+        "accuracy": 0.95,
+        "supported_accuracy": 0.9,
+        "records": [
+          {
+            "id": "Q01",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q02",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q03",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q04",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q05",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q06",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q07",
+            "correctness": "partial",
+            "fully_supported_or_correct_abstention": false,
+            "note": "Usages industriels encouragés omis ; les usages effectivement cités sont justifiés."
+          },
+          {
+            "id": "Q08",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q09",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q10",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q11",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q12",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q13",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q14",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q15",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "Q16",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": false,
+            "note": "Le passage cité justifie 120 branchements, pas la fréquence de 4 heures."
+          },
+          {
+            "id": "Q17",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "Q18",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "Q19",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "Q20",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "V01",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Le montant de comparaison 2025 est facultatif ; les deux éléments demandés sont exacts."
+          },
+          {
+            "id": "V02",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V03",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V04",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V05",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V06",
+            "correctness": "incorrect",
+            "fully_supported_or_correct_abstention": false,
+            "note": "Refus injustifié malgré information disponible dans le contexte."
+          },
+          {
+            "id": "V07",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V08",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V09",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V10",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": false,
+            "note": "Le passage cité justifie MARPOL, pas les gestionnaires autorisés."
+          },
+          {
+            "id": "V11",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V12",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V13",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V14",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V15",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V16",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "V17",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "V18",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "V19",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "V20",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          }
+        ]
+      },
+      "median_latency_s": 22.55241795850452
+    },
+    "holdout": {
+      "date": "2026-12-12T19:04:22",
+      "configuration": {
+        "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "chunk_size": 100,
+        "chunk_overlap": 20,
+        "extract_tables": true,
+        "top_k": 6,
+        "semantic_weight": 0.25,
+        "min_score": 0.25,
+        "generation_model": "qwen3:4b-instruct",
+        "num_ctx": 4096,
+        "temperature": 0.0,
+        "max_output_tokens": 500
+      },
+      "corpus_sha256": {
+        "01_operations_terminal.pdf": "fcb10eb3f1c3d32eec963966b5b193607d30cee57f3b19cdb72b3972b6a50cfd",
+        "04_maintenance.txt": "6c46381b0e52529ae82421261ef37936f04db006d83c3c850fed4fa6dfa0d910",
+        "05_chaine_du_froid.pdf": "c0b52439f1cf845e5bbc442a2395e7ac00766e69d8f6183b07e4762c1d953c71",
+        "Communication_financiere_T3_2026-WEB.pdf": "2d7828b0241be8806c365b459f9b7c6eb26c32c5f153e9f7e9d9436cb947f4da",
+        "Politique-Relation-Clients-.pdf": "daeff1a166ed994f6d5784a469b947a427db32ecc7ab6b3d4255141b7425c942",
+        "Politique-de-Gestion-des-risques-.pdf": "9bb77c44f0a6ecb611521d0ef7fea9a83e481af17e0b9050e4d42db048eb1268",
+        "Politique-environnementale-Generale-V1007.pdf": "f475dbd0b9d59418971b42e0cca950eeb10468f6ed3f7131c04f5b98bbfe137d",
+        "Rapport-Financier-S1-2026.pdf": "a67232305f013a04586676f334c2f3aff634a00b7c1d642fcc5d177e7ed086a3"
+      },
+      "chunks": 402,
+      "questions": 16,
+      "skipped_questions": [],
+      "retrieval": {
+        "Sémantique seule (MiniLM)": {
+          "recall@1": 0.6666666666666666,
+          "recall@3": 0.8333333333333334,
+          "recall@6": 0.8333333333333334,
+          "recall_contexte": 0.8333333333333334,
+          "mrr@10": 0.7527777777777778,
+          "abstentions_avant_llm": "0/4"
+        },
+        "Lexicale seule (TF-IDF)": {
+          "recall@1": 0.8333333333333334,
+          "recall@3": 1.0,
+          "recall@6": 1.0,
+          "recall_contexte": 0.8333333333333334,
+          "mrr@10": 0.9166666666666666,
+          "abstentions_avant_llm": "2/4"
+        },
+        "Hybride 0,25 / 0,75": {
+          "recall@1": 0.9166666666666666,
+          "recall@3": 1.0,
+          "recall@6": 1.0,
+          "recall_contexte": 1.0,
+          "mrr@10": 0.9583333333333334,
+          "abstentions_avant_llm": "0/4"
+        },
+        "+ pénalité chunks courts": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@6": 1.0,
+          "recall_contexte": 1.0,
+          "mrr@10": 1.0,
+          "abstentions_avant_llm": "0/4"
+        },
+        "+ voisins (version finale)": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@6": 1.0,
+          "recall_contexte": 1.0,
+          "mrr@10": 1.0,
+          "abstentions_avant_llm": "0/4"
+        }
+      },
+      "answers": {
+        "questions": 16,
+        "errors": 0,
+        "answered": 11,
+        "abstentions_correctes": "4/4",
+        "refus_injustifies": "1/12",
+        "presence_citations": "11/11",
+        "couverture_numerique_reference": "2/3",
+        "couverture_pages_attendues": 1.0,
+        "toutes_pages_attendues_citees": "11/11",
+        "latence_moyenne_s": 12.808671182310718,
+        "generation_moyenne_s": 10.678352638064098,
+        "retrieval_moyenne_s": 2.1268759217455226,
+        "manual_accuracy": null,
+        "manual_supported_accuracy": null,
+        "note": "Automatic diagnostics only; semantic correctness and citation support require review."
+      },
+      "review": {
+        "correct": 15,
+        "partial": 0,
+        "incorrect": 1,
+        "fully_supported_or_correct_abstention": 15,
+        "accuracy": 0.9375,
+        "supported_accuracy": 0.9375,
+        "records": [
+          {
+            "id": "H01",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H02",
+            "correctness": "incorrect",
+            "fully_supported_or_correct_abstention": false,
+            "note": "Refus injustifié malgré la liaison ferroviaire dans le premier passage."
+          },
+          {
+            "id": "H03",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H04",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H05",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "30.04.2026 équivaut à 30 avril 2026 ; faux négatif du diagnostic numérique."
+          },
+          {
+            "id": "H06",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H07",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H08",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H09",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H10",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H11",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H12",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Réponse conforme à la question et passages cités suffisants."
+          },
+          {
+            "id": "H13",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "H14",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "H15",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          },
+          {
+            "id": "H16",
+            "correctness": "correct",
+            "fully_supported_or_correct_abstention": true,
+            "note": "Abstention attendue."
+          }
+        ]
+      },
+      "median_latency_s": 10.25421470850415
+    }
+  }
+}
