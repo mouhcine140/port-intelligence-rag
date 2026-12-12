@@ -10,7 +10,7 @@ Les trois fichiers suivants décrivent le Port Atlas fictif. Les chiffres, équi
 
 ## Documents utilisés pour les évaluations locales
 
-Cinq PDF Tanger Med fournis par le candidat ont complété le corpus de démonstration :
+Cinq PDF Tanger Med fournis ont complété le corpus de démonstration :
 
 - `Communication_financiere_T3_2026-WEB.pdf`
 - `Politique-Relation-Clients-.pdf`
