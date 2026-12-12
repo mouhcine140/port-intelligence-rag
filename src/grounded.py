@@ -1,6 +1,3 @@
-"""Selected local RAG candidate V4. Shared by Streamlit and regression evaluation.
-The financial table parser supports a recognized template, not arbitrary PDF tables.
-"""
 import re
 from pathlib import Path
 
