@@ -1,12 +1,18 @@
 import numpy as np
-from sentence_transformers import SentenceTransformer
+
 from src.config import EMBEDDING_MODEL
 
 
 class EmbeddingModel:
-    def __init__(self):
+    """Sentence-transformers wrapper. The model must already be downloaded."""
+
+    def __init__(self, model_name: str = EMBEDDING_MODEL):
+        # Imported here so that tests and tools that never load the model
+        # do not need torch.
+        from sentence_transformers import SentenceTransformer
+
         self.model = SentenceTransformer(
-            EMBEDDING_MODEL,
+            model_name,
             device="cpu",
             local_files_only=True,
         )
@@ -31,12 +37,3 @@ class EmbeddingModel:
             raise ValueError("Empty question")
 
         return self.encode([question])[0]
-
-def contextual_text(chunk):
-    from pathlib import Path
-    import re
-
-    title = Path(chunk.source).stem
-    title = re.sub(r"[-_]+", " ", title)
-
-    return f"Document : {title}. {chunk.text}"

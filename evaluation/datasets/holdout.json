@@ -1,0 +1,174 @@
+[
+  {
+    "id": "H01",
+    "question": "Quel chiffre d'affaires cumulé TMPA annonce-t-elle à fin septembre 2026, et quelle est sa variation annuelle ?",
+    "expected_answer": "3 673 MDhs, +9,3 %.",
+    "expected_sources": [
+      {
+        "source": "Communication_financiere_T3_2026-WEB.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H02",
+    "question": "Quelles villes sont reliées par la solution ferroviaire intégrée annoncée avec le renforcement des services de Maersk ?",
+    "expected_answer": "Tanger Med et Casablanca.",
+    "expected_sources": [
+      {
+        "source": "Communication_financiere_T3_2026-WEB.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H03",
+    "question": "Par quels espaces maritimes passe désormais le service AE19/SE4 annoncé au T3 2026, et quel itinéraire remplace-t-il ?",
+    "expected_answer": "Mer Rouge et canal de Suez ; remplace le passage par le cap de Bonne-Espérance.",
+    "expected_sources": [
+      {
+        "source": "Communication_financiere_T3_2026-WEB.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H04",
+    "question": "Quels trois outils permettent le suivi régulier du niveau d'exposition aux risques du Groupe Tanger Med ?",
+    "expected_answer": "Indicateurs dédiés, cartographie des risques actualisée, système de reporting.",
+    "expected_sources": [
+      {
+        "source": "Politique-de-Gestion-des-risques-.pdf",
+        "page": 4
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H05",
+    "question": "À quelle date et par quelle fonction la politique de gestion des risques a-t-elle été approuvée ?",
+    "expected_answer": "30 avril 2026, Président du Directoire.",
+    "expected_sources": [
+      {
+        "source": "Politique-de-Gestion-des-risques-.pdf",
+        "page": 5
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H06",
+    "question": "Quelles caractéristiques doit avoir la communication avec les clients selon le principe de transparence et de qualité de l'information ?",
+    "expected_answer": "Claire, régulière et accessible, avec une information pertinente pour la gestion des opérations et activités.",
+    "expected_sources": [
+      {
+        "source": "Politique-Relation-Clients-.pdf",
+        "page": 3
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H07",
+    "question": "Quel objectif sectoriel de l'OMI pour le transport maritime international est cité dans la politique environnementale, et à quel horizon ?",
+    "expected_answer": "Zéro émission à l'horizon 2050.",
+    "expected_sources": [
+      {
+        "source": "Politique-environnementale-Generale-V1007.pdf",
+        "page": 3
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H08",
+    "question": "Comment les équipes de travail sont-elles organisées au terminal Alpha fictif : nombre d'équipes et durée d'un quart ?",
+    "expected_answer": "Trois équipes de huit heures.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H09",
+    "question": "Quelles trois catégories d'information figurent dans le dossier de fin de quart du terminal Alpha fictif ?",
+    "expected_answer": "Mouvements réalisés, anomalies, opérations reportées.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 1
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H10",
+    "question": "Que se passe-t-il lors de la réception d'un conteneur au Port Atlas fictif si son numéro ou sa destination présente une divergence ?",
+    "expected_answer": "Mise en attente administrative jusqu'à clarification.",
+    "expected_sources": [
+      {
+        "source": "01_operations_terminal.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H11",
+    "question": "À quelle fréquence le stock de pièces de maintenance est-il revu au Port Atlas fictif ? Existe-t-il un seuil unique pour toutes les pièces ?",
+    "expected_answer": "Chaque semaine ; non, aucun seuil unique.",
+    "expected_sources": [
+      {
+        "source": "04_maintenance.txt",
+        "page": null
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H12",
+    "question": "Comment faut-il traiter une donnée manquante dans le tableau de suivi frigorifique du Port Atlas fictif ?",
+    "expected_answer": "La signaler comme manquante, sans la remplacer par une estimation silencieuse.",
+    "expected_sources": [
+      {
+        "source": "05_chaine_du_froid.pdf",
+        "page": 2
+      }
+    ],
+    "expected_abstention": false
+  },
+  {
+    "id": "H13",
+    "question": "Combien d'heures supplémentaires les équipes du terminal Alpha fictif ont-elles effectivement effectuées en novembre 2026 ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true
+  },
+  {
+    "id": "H14",
+    "question": "Quelle marque et quel modèle exacts de capteurs de température équipent les conteneurs frigorifiques du Port Atlas fictif ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true
+  },
+  {
+    "id": "H15",
+    "question": "Quel jour précis a été inaugurée la solution ferroviaire intégrée Tanger Med-Casablanca mentionnée dans la communication T3 2026 ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true
+  },
+  {
+    "id": "H16",
+    "question": "Quelle valeur numérique du niveau global d'exposition aux risques du Groupe Tanger Med est publiée pour octobre 2026 ?",
+    "expected_answer": "Information absente du corpus.",
+    "expected_sources": [],
+    "expected_abstention": true
+  }
+]

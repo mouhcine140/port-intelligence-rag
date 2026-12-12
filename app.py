@@ -1,14 +1,12 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import streamlit as st
-from src.config import (
-    DOCUMENTS_DIR,
-    OLLAMA_MODEL,
-)
-from src.embeddings import EmbeddingModel, contextual_text
-from src.providers.ollama import OllamaProvider
-from src.grounded import build_grounded_index, create_grounded_pipeline
 
+import streamlit as st
+
+from src.config import DOCUMENTS_DIR, OLLAMA_MODEL
+from src.embeddings import EmbeddingModel
+from src.pipeline import build_index, create_pipeline
+from src.providers.ollama import OllamaProvider, OllamaUnavailableError
 
 st.set_page_config(
     page_title="Port Intelligence RAG",
@@ -280,10 +278,6 @@ def get_embedding_model():
     return EmbeddingModel()
 
 
-def build_index(paths, model):
-    return build_grounded_index(paths, model)
-
-
 def index_uploaded_files(files, model):
     with TemporaryDirectory() as directory:
         paths = []
@@ -513,11 +507,7 @@ if question and question.strip():
     with st.chat_message("assistant"):
 
         try:
-            provider = OllamaProvider()
-            model_name = OLLAMA_MODEL
-
-
-            rag = create_grounded_pipeline(st.session_state.store, provider)
+            rag = create_pipeline(st.session_state.store, OllamaProvider())
 
             with st.spinner("Searching documents..."):
                 result = rag.ask(question)
@@ -526,9 +516,12 @@ if question and question.strip():
 
             st.session_state.messages.append({
                 "role": "assistant",
-                "model": model_name,
+                "model": OLLAMA_MODEL,
                 "result": result,
             })
+
+        except OllamaUnavailableError as error:
+            st.error(str(error))
 
         except Exception as error:
             st.error(f"Generation failed: {error}")

@@ -1,16 +1,11 @@
 import pytest
-from transformers import AutoTokenizer
-from src.config import EMBEDDING_MODEL
+
 from src.chunker import TextChunker
+from src.config import EMBEDDING_MODEL
 from src.document_loader import DocumentPage
 
-
-@pytest.fixture(scope="module")
-def tokenizer():
-    return AutoTokenizer.from_pretrained(
-        EMBEDDING_MODEL,
-        local_files_only=True,
-    )
+# The `tokenizer` fixture (tests/conftest.py) is a fake word tokenizer, so these
+# tests need no download. test_real_tokenizer checks the real one when available.
 
 
 def test_chunk_size(tokenizer):
@@ -116,8 +111,25 @@ def test_overlap(tokenizer):
 
     assert len(chunks) > 1
 
-    for first, second in zip(chunks, chunks[1:]):
+    for first, second in zip(chunks, chunks[1:], strict=False):
         first_sentences = first.text.split(". ")
         last_sentence = first_sentences[-1]
 
         assert second.text.startswith(last_sentence)
+
+
+@pytest.mark.model
+def test_real_tokenizer():
+    transformers = pytest.importorskip("transformers")
+    try:
+        real = transformers.AutoTokenizer.from_pretrained(
+            EMBEDDING_MODEL, local_files_only=True
+        )
+    except OSError:
+        pytest.skip("MiniLM tokenizer not downloaded")
+
+    page = DocumentPage("test.txt", None, "Le RAG utilise des documents. " * 100)
+    chunks = TextChunker(real).split(page)
+
+    assert len(chunks) > 1
+    assert all(0 < c.token_count <= 100 for c in chunks)

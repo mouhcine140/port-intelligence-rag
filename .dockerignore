@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+.env.*
+**/__pycache__
+.pytest_cache
+.ruff_cache
+data/index/*
+evaluation/results
+.streamlit/secrets.toml
+**/.DS_Store
+/data/documents/*
+!/data/documents/01_operations_terminal.pdf
+!/data/documents/04_maintenance.txt
+!/data/documents/05_chaine_du_froid.pdf
+requirements-lock.txt
