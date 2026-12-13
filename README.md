@@ -26,7 +26,7 @@ flowchart TD
 
 J'ai choisi une recherche hybride pour combiner la similarité sémantique (25 %) et la recherche par mots-clés (75 %). Une pénalité de 0,6 est appliquée aux passages de 20 tokens ou moins. Le contexte contient jusqu'à six passages et trois voisins, avec un seuil de pertinence de 0,25 sur les scores individuels.
 
-L'index est stocké en mémoire avec NumPy et scikit-learn. Pour les tableaux financiers, l'extraction inclut un traitement adapté à certains formats rencontrés dans le corpus. Qwen3 utilise un contexte de 4096 tokens, une température de 0 et une sortie limitée à 500 tokens.
+L'index est stocké en mémoire avec NumPy et scikit-learn. Pour les tableaux financiers, j'ai ajouté un traitement spécifique au format de comparaison rencontré dans le rapport T3, avec une extraction générique de repli pour les formats non reconnus. Un VLM pourrait être utilisé pour traiter des tableaux plus complexes. Qwen3 utilise un contexte de 4096 tokens, une température de 0 et une sortie limitée à 500 tokens.
 
 ## Installation locale
 
@@ -102,6 +102,8 @@ Corpus complet : 8 documents, 496 passages indexés. Tests réalisés sur MacBoo
 Le recall est calculé sur les couples document/page attendus. La présence d'une citation ne garantit pas à elle seule la justesse d'une réponse. Les deux jeux ont déjà servi au développement ; ces résultats mesurent la non-régression, et les latences restent indicatives.
 
 Les résultats détaillés, la méthode de notation des réponses et les comparaisons de variantes sont disponibles dans [docs/benchmark_results.json](docs/benchmark_results.json). Voir aussi les [résultats à 402 chunks](docs/benchmark_results_402_chunks.json) et les [expériences précédentes](docs/benchmark_results_historical.json).
+
+Les 12 abstentions attendues proviennent du LLM. Le seuil de pertinence n'a déclenché aucune abstention sur ces 12 questions.
 
 ### Reproduire les tests
 

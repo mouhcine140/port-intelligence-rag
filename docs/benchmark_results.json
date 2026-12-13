@@ -18,6 +18,18 @@
     "scope": "Version précédente, 402 chunks ; non rejoué après modification du parseur."
   },
   "docker_validated": false,
+  "docker_validation": {
+    "platform": "Apple Silicon M1, 8 GB RAM",
+    "arm64_build": true,
+    "unit_tests_passed": 44,
+    "retrieval_validated": true,
+    "full_docker_generation_validated": false,
+    "full_docker_timeout_seconds": 180,
+    "hybrid_validated": true,
+    "hybrid_demo_tests_passed": 3,
+    "hybrid_demo_tests_total": 3,
+    "hybrid_demo_latency_seconds": [27.54, 12.05, 3.94]
+  },
   "ci_validated": true,
   "datasets": {
     "regression": {
