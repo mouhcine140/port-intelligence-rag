@@ -90,13 +90,46 @@ Exemples sur Port Atlas (corpus fictif) :
 - Quelle est la fréquence de maintenance des portiques et leur objectif mensuel de disponibilité ? → 30 jours et 97 %, deux passages cités.
 - Quel est le prix d'achat d'un portique ? → abstention attendue.
 
-### Docker (configuration fournie, non validée en exécution)
+### Docker
+
+#### Déploiement intégral
 
 ```bash
 docker compose up --build
 ```
 
-Compose configure Streamlit et Ollama en local. Je n'ai pas testé ce mode de déploiement.
+Compose démarre Streamlit et Ollama et télécharge automatiquement Qwen3.
+
+La construction Linux ARM64, les 44 tests automatisés, le retrieval et le démarrage des services ont été validés.
+
+Sur mon Mac M1 (8 Go de RAM), la génération sur CPU dépasse le timeout de 180 secondes.
+
+#### Mode hybride (recommandé sur Apple Silicon)
+
+Avec Ollama natif démarré :
+
+```bash
+ollama pull qwen3:4b-instruct
+docker compose build app
+docker compose run --rm --no-deps --service-ports \
+  -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
+  app
+```
+
+L'application est accessible sur http://localhost:8501.
+
+Ce mode utilise Ollama natif avec l'accélération GPU Metal.
+
+Tests réalisés sur Mac M1 :
+
+| Question | Résultat | Temps total |
+|---|---|---:|
+| Capacité du terminal Alpha | 850 000 EVP, citation correcte | 27,54 s |
+| Maintenance et disponibilité | 30 jours et 97 %, citations correctes | 12,05 s |
+| Prix d'achat d'un portique | Abstention correcte | 3,94 s |
+
+Les trois tests ont réussi. Les temps correspondent à une seule exécution par question.
+
 
 ## Évaluation reproductible
 
