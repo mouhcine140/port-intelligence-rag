@@ -4,7 +4,7 @@
 
 Assistant documentaire local pour les activités portuaires. L'application répond en français à partir de PDF et TXT, avec des citations et une abstention lorsque les informations sont insuffisantes. L'inférence est locale ; Internet est nécessaire pour l'installation et le téléchargement initial des modèles.
 
-## Résultats mesurés — 12 décembre 2026
+## Résultats mesurés — 13 décembre 2026
 
 MacBook Pro M1, 8 Go, Python 3.11, Qwen3 4B Instruct via Ollama. Corpus complet : 8 documents, 496 passages, empreintes SHA-256 vérifiées, aucune question ignorée.
 
