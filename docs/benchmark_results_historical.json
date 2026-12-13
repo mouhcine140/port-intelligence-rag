@@ -1,5 +1,6 @@
 {
- "method": "Historical automatic evaluation results on the eight-document corpus. Citation presence does not establish semantic correctness.",
+  "method": "Historical automatic evaluation results on the eight-document corpus. Citation presence does not establish semantic correctness.",
+  "regression": {
     "dataset": "regression_known_40",
     "configuration": {
       "generation_model": "qwen3:4b-instruct",
@@ -30,15 +31,10 @@
     "justified_abstentions": 8,
     "false_abstentions": 1,
     "average_latency": 9.63699235007589,
-    "manual_accuracy": 0.95,
     "note": "Citation presence is not citation validity. Manual review required.",
     "same_retrieved_passages_as_replay": 40,
     "average_generation_time": 8.478760893722939,
-    "average_retrieval_time": 1.1564498615996854,
-    "correct": 38,
-    "partial": 1,
-    "incorrect": 1,
-    "fully_supported_or_correct_abstention": 36
+    "average_retrieval_time": 1.1564498615996854
   },
   "holdout": {
     "dataset": "holdout_new_16",
@@ -71,19 +67,9 @@
     "justified_abstentions": 4,
     "false_abstentions": 1,
     "average_latency": 33.7616663673125,
-    "manual_accuracy": 0.9375,
     "note": "Citation presence is not citation validity. Manual review required.",
     "average_generation_time": 25.873245156315534,
-    "average_retrieval_time": 7.823062179815679,
-    "correct": 15,
-    "partial": 0,
-    "incorrect": 1,
-    "fully_supported_or_correct_abstention": 15
-  },
-  "streamlit_smoke": {
-    "correct": 4,
-    "incorrect": 1,
-    "note": "Five informal checks including two targeted reformulations; not an independent benchmark."
+    "average_retrieval_time": 7.823062179815679
   },
   "unit_tests": {
     "passed": 27,

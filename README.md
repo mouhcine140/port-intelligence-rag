@@ -101,7 +101,7 @@ Corpus complet : 8 documents, 496 passages indexés. Tests réalisés sur MacBoo
 
 Le recall est calculé sur les couples document/page attendus. La présence d'une citation ne garantit pas à elle seule la justesse d'une réponse. Les deux jeux ont déjà servi au développement ; ces résultats mesurent la non-régression, et les latences restent indicatives.
 
-Les résultats détaillés, la méthode de notation des réponses et les comparaisons de variantes sont disponibles dans [docs/benchmark_results.json](docs/benchmark_results.json). Voir aussi les [résultats à 402 chunks](docs/benchmark_results_402_chunks.json) et les [expériences précédentes](docs/benchmark_results_historical.json).
+Les résultats des benchmarks et les comparaisons de variantes sont disponibles dans [docs/benchmark_results.json](docs/benchmark_results.json). Voir aussi les [résultats à 402 chunks](docs/benchmark_results_402_chunks.json) et les [expériences précédentes](docs/benchmark_results_historical.json).
 
 Les 12 abstentions attendues proviennent du LLM. Le seuil de pertinence n'a déclenché aucune abstention sur ces 12 questions.
 
