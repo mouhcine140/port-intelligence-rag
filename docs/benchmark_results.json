@@ -1,5 +1,5 @@
 {
-  "method": "Relecture des réponses, références et passages cités assistée par IA, non indépendante. Les abstentions attendues comptent comme correctes ; les réponses partielles ne comptent pas comme correctes. La justification complète exige que toutes les affirmations substantielles soient étayées par les passages cités, ou une abstention attendue. Les deux jeux ont déjà été utilisés avant cette correction ; il s’agit d’un contrôle de non-régression.",
+  "method": "Évaluation automatique du retrieval et de la génération sur 56 questions. Le recall est calculé sur les couples document/page attendus. Les deux jeux ont déjà servi au développement et constituent un contrôle de non-régression. La présence de citations ne garantit pas leur validité sémantique.",
   "environment": "MacBook Pro M1 8 Go, Python 3.11, Ollama local",
   "unit_tests": {
     "passed": 44,
