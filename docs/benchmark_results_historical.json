@@ -1,6 +1,5 @@
 {
-  "method": "AI-assisted manual content and citation review; not independently human validated. Correct abstentions count as correct responses. Same eight-document corpus; holdout uses previously unused questions.",
-  "regression": {
+ "method": "Historical automatic evaluation results on the eight-document corpus. Citation presence does not establish semantic correctness.",
     "dataset": "regression_known_40",
     "configuration": {
       "generation_model": "qwen3:4b-instruct",
