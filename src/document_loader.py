@@ -69,8 +69,7 @@ def _structured_blocks(page):
             blocks.append(raw)
             seen.add(normalized)
 
-    # Recognize a six-column financial comparison template by its actual
-    # extracted headers and values. No financial values are hard-coded.
+    # Six-column quarterly comparison template.
     out = []
     reconstructed = False
     i = 0
@@ -110,12 +109,12 @@ def _structured_blocks(page):
 def structured_blocks(page):
     return _structured_blocks(page)[0]
 
+
 def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-# Only reconstruct an explicitly recognized six-column table.
-# Values and years come from the PDF, never from the evaluation references.
+# Fallback for the same table in raw PDF text order.
 MONEY = r"(\d[\d ]*?\s*MDhs?)"
 PCT = r"([+\-−]?\d+(?:[,.]\d+)?\s*%)"
 TABLE = re.compile(
@@ -145,7 +144,7 @@ def financial_page_units(page) -> list[str]:
     units, reconstructed = _structured_blocks(page)
     rows = table_rows(page.get_text())
 
-    # Avoid an ambiguous generic reconstruction of a recognized template.
+    # Avoid conflicting reconstructions on the same page.
     if not reconstructed and not rows:
         rows = extract_tables(page)
 

@@ -46,7 +46,7 @@ def build_index(paths, model, with_tables: bool = EXTRACT_TABLES) -> SearchIndex
         titles[path.name] = document_title(path) or clean_text(pages[0].text)[:160]
 
     chunks = TextChunker(model.tokenizer).split_documents(units)
-    # The same text can appear twice on a page (e.g. a table cell also in the page text).
+    # Deduplicate chunks by ID.
     chunks = list({chunk.id: chunk for chunk in chunks}.values())
 
     if not chunks:

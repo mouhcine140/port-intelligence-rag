@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mouhcine140/port-intelligence-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/mouhcine140/port-intelligence-rag/actions/workflows/ci.yml)
 
-Prototype d'assistant documentaire local pour les activités portuaires. Il répond en français à partir de PDF et TXT, affiche les passages cités avec leur document et leur page (si disponible), et tente de s'abstenir lorsque les documents ne suffisent pas. Aucun service d'IA cloud ni clé API ne sont nécessaires à l'inférence. Le téléchargement initial des modèles et dépendances nécessite Internet.
+Assistant documentaire local pour les activités portuaires. L'application répond en français à partir de PDF et TXT, avec des citations et une abstention lorsque les informations sont insuffisantes. L'inférence est locale ; Internet est nécessaire pour l'installation et le téléchargement initial des modèles.
 
 ## Résultats mesurés — 12 décembre 2026
 
@@ -25,9 +25,9 @@ MacBook Pro M1, 8 Go, Python 3.11, Qwen3 4B Instruct via Ollama. Corpus complet 
 | Latence médiane totale | 9,03 s | 7,88 s |
 | Latence moyenne du retrieval | 0,72 s | 0,38 s |
 
-44 tests automatisés réussis (7 avertissements de dépréciation SWIG) ; Ruff sans erreur. Trois scénarios Streamlit avaient réussi sur le corpus fictif avant cette correction ; non rejoués depuis. Les résultats sémantiques proviennent d'une relecture assistée par IA, non d'une validation humaine indépendante. Les abstentions justifiées sont comptées comme correctes. La revue stricte de cette version compte aussi Q10 comme insuffisamment justifiée (modalité trop catégorique), sans pénaliser son « non » correct dans le score de contenu. Le Holdout, initialement distinct du jeu de réglage, a déjà été évalué sur l'ancienne version : cette exécution constitue un contrôle de non-régression, pas un nouveau test indépendant. Les latences correspondent à des exécutions uniques et ne constituent pas un benchmark matériel contrôlé.
+44 tests passent en local, Ruff sans erreur. Les scores de contenu et de justification reposent sur une relecture assistée par IA, sans validation humaine indépendante. Les abstentions correctes sont incluses dans ces scores. Q10 est acceptée pour le contenu, mais pas pour la justification stricte. Le holdout a déjà été utilisé : il s'agit ici d'un contrôle de non-régression. Les latences sont celles de deux exécutions, sans protocole matériel contrôlé.
 
-Les résultats agrégés, le détail des variantes et les verdicts par question sont disponibles dans [docs/benchmark_results.json](docs/benchmark_results.json). Le benchmark précédent à 402 chunks est conservé dans [docs/benchmark_results_402_chunks.json](docs/benchmark_results_402_chunks.json) ; les expériences plus anciennes dans [docs/benchmark_results_historical.json](docs/benchmark_results_historical.json).
+Détails : [résultats](docs/benchmark_results.json), [version à 402 chunks](docs/benchmark_results_402_chunks.json), [expériences antérieures](docs/benchmark_results_historical.json).
 
 ## Architecture
 
@@ -61,12 +61,12 @@ flowchart LR
 
 ## Choix techniques
 
-- MiniLM multilingue, vecteurs normalisés de 384 dimensions ; chunks de 100 tokens avec chevauchement de 20, pour limiter la troncature à l'encodage (128 tokens, titre et tokens spéciaux compris).
-- Classement hybride : 25 % similarité sémantique, 75 % TF-IDF. Le lexical complète les embeddings sur les sigles, valeurs et noms propres, sans garantir une correspondance exacte.
-- Pénalité de 0,6 pour les passages de 20 tokens ou moins. Sélection des six premiers passages admissibles (maximum des scores sémantique et lexical supérieur ou égal à 0,25), puis ajout de trois voisins au plus sur la même page. Le seuil porte sur les scores individuels, non le score hybride pondéré.
-- Extraction financière spécialisée : conservation des blocs et reconstruction des montants et périodes pour un gabarit comparatif à six colonnes explicitement reconnu (années, périodes et montants lus dans le PDF). Les autres pages financières bénéficient de l'extraction générique PyMuPDF. Si un gabarit est reconnu sur une page, le fallback générique est désactivé pour cette page afin d'éviter une reconstruction ambiguë. Les autres tableaux d'une même page peuvent donc ne pas être structurés. Ce traitement ne couvre pas tous les tableaux ; un test sur un PDF synthétique inédit vérifie le fallback.
-- Qwen3 4B Instruct, contexte de 4096 tokens, température 0, sortie limitée à 500 tokens. Aucun fine-tuning ; le modèle est guidé par les passages et les métadonnées.
-- Index en mémoire : adapté à la taille du corpus, pas de serveur vectoriel externe nécessaire.
+- J'utilise MiniLM multilingue (384 dimensions), avec des chunks de 100 tokens et un chevauchement de 20 pour limiter la troncature à l'encodage.
+- La recherche combine 25 % de similarité sémantique et 75 % de TF-IDF. Les chunks de 20 tokens ou moins reçoivent un coefficient de 0,6.
+- Je retiens six passages dont au moins un score individuel atteint 0,25, puis jusqu'à trois voisins sur la même page.
+- Pour les PDF financiers, je conserve les blocs de texte et reconstruis un gabarit de comparaison à six colonnes. PyMuPDF extrait les autres tableaux, sauf sur les pages où ce gabarit est reconnu. Cette méthode reste dépendante de la mise en page.
+- Qwen3 4B Instruct fonctionne via Ollama (contexte 4096, température 0, maximum 500 tokens en sortie). Pas de fine-tuning.
+- L'index reste en mémoire : une base vectorielle externe n'est pas nécessaire pour ce corpus.
 
 ## Lancer le projet en local (méthode validée sur Mac)
 
@@ -76,13 +76,13 @@ Prérequis : Python 3.11, [Ollama](https://ollama.com/download) installé et dé
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-cp .env.example .env
+test -f .env || cp .env.example .env
 ollama pull qwen3:4b-instruct
 python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
 python -m streamlit run app.py
 ```
 
-Ouvrir http://localhost:8501 et cliquer sur **Load demo corpus** (ou importer ses propres PDF/TXT). Sur Mac Apple Silicon, privilégier Ollama natif pour bénéficier de l'accélération disponible. Ne pas écraser un fichier `.env` existant lors d'une réinstallation.
+Ouvrir http://localhost:8501. **Load demo corpus** charge les PDF/TXT présents dans `data/documents/`. Pour tester uniquement Port Atlas, utiliser les trois fichiers fictifs fournis ou les importer via **Upload** puis **Build index**. Sur Apple Silicon, utiliser Ollama natif.
 
 Exemples sur Port Atlas (corpus fictif) :
 
@@ -96,7 +96,7 @@ Exemples sur Port Atlas (corpus fictif) :
 docker compose up --build
 ```
 
-Le fichier Compose configure Streamlit sur localhost, Ollama et le téléchargement du modèle. Docker Desktop n'était pas installé sur la machine de validation ; la construction des images et leur démarrage restent à vérifier. Prévoir le téléchargement des modèles et suffisamment de mémoire.
+Compose configure Streamlit et Ollama en local. Je n'ai pas testé ce mode de déploiement.
 
 ## Évaluation reproductible
 
@@ -125,13 +125,13 @@ Les deux dernières commandes exigent le corpus complet d'origine dans `data/doc
 | + pénalité | 81,25 % | 100 % | 0,911 | 100 % | 100 % |
 | + voisins | 81,25 % | 100 % | 0,911 | 100 % | 100 % |
 
-Le Recall est calculé sur les couples document/page attendus et agrégé sur les questions avec réponse. Le MRR mesure le rang du premier résultat pertinent. L'expansion ne change pas les métriques de pages de ces deux jeux ; un bénéfice sur la génération n'est pas établi par cette ablation. Le seuil ne bloque aucune des 12 questions sans réponse avec la stratégie finale : leurs abstentions ont été produites par le LLM.
+Le recall mesure la couverture des couples document/page attendus ; le MRR mesure le rang du premier résultat pertinent. La pénalité des chunks courts améliore le classement. L'ajout des voisins ne change pas ces métriques sur les deux jeux. Les 12 abstentions correctes proviennent du LLM, pas du seuil de retrieval.
 
 ### Profilage du retrieval
 
-Sur 496 chunks et cinq questions répétées trois fois après préchauffage, sans génération simultanée ni construction de l'index : médiane 11,35 ms à 4 threads CPU, 10,02 ms à 2 threads et 9,52 ms à 1 thread. Le temps moyen en génération complète est plus élevé (0,72 s / 0,38 s). Les écarts avec les anciens benchmarks peuvent refléter les conditions d'exécution ; aucune accélération algorithmique n'est revendiquée. Configuration des threads conservée.
+Sur 496 chunks, cinq questions répétées trois fois après préchauffage, sans génération ni indexation : médiane de 11,35 ms (4 threads), 10,02 ms (2 threads) et 9,52 ms (1 thread). En génération complète, le retrieval moyen atteint 0,72 s en régression et 0,38 s en holdout. Je conserve la configuration CPU actuelle ; ces mesures ne démontrent pas une accélération algorithmique.
 
-Les diagnostics numériques et de couverture des pages citées ne mesurent pas l'exactitude sémantique. Ils peuvent notamment échouer sur les dates équivalentes ou les chiffres facultatifs. La relecture distingue contenu, exhaustivité et justification des affirmations.
+Les diagnostics de nombres et de pages citées ne suffisent pas à valider le contenu d'une réponse.
 
 ## Tests et intégration continue
 
@@ -139,7 +139,7 @@ Les diagnostics numériques et de couverture des pages citées ne mesurent pas l
 python -m pytest -q
 ```
 
-Les tests couvrent le découpage, le classement, le filtrage et l'expansion, l'extraction financière, les métriques, le fournisseur Ollama et le pipeline. Les doubles de test évitent les appels LLM ; un test marqué `model` nécessite le modèle MiniLM local. Le workflow `.github/workflows/ci.yml` configure Ruff, pytest et l'évaluation du retrieval sur la démonstration ; la CI a réussi sur la version précédente de `main` (`18ef8cd`). Consulter le badge CI en haut de page pour le statut courant. Le workflow ne valide ni la génération Qwen3 sur le corpus complet ni Docker.
+Les tests couvrent l'extraction, le découpage, la recherche, les métriques et le pipeline. La CI exécute Ruff, pytest et le benchmark de retrieval sur les documents fictifs. Le commit `c5557f3` a passé la CI sur `main` le 12 décembre 2026. La génération Qwen3 sur le corpus complet et Docker ne sont pas testés par la CI.
 
 ## Limites et pistes d'amélioration
 
@@ -149,4 +149,4 @@ Les tests couvrent le découpage, le classement, le filtrage et l'expansion, l'e
 - Prototype mono-utilisateur, sans historique de conversation fourni au LLM, sans authentification ni déploiement de production validé.
 - Mesurer sur un corpus inédit et répéter les tests de latence dans des conditions contrôlées avant toute généralisation des résultats.
 
-Prototype réalisé pour un challenge technique CIRES Technologies ; ce n'est pas un produit officiel de CIRES ou de Tanger Med.
+Projet de challenge technique CIRES Technologies, sans affiliation officielle à Tanger Med.

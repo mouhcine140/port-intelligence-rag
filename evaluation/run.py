@@ -38,7 +38,7 @@ DATASETS_DIR = EVAL_DIR / "datasets"
 RESULTS_DIR = EVAL_DIR / "results"
 MANIFEST = EVAL_DIR / "benchmark_manifest.json"
 
-# Each variant adds one component to the previous one.
+# Retrieval variants for the ablation study.
 VARIANTS = {
     "Sémantique seule (MiniLM)": dict(mode="semantic", expand_neighbors=False,
                                       penalize_short_chunks=False),

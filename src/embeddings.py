@@ -7,8 +7,7 @@ class EmbeddingModel:
     """Sentence-transformers wrapper. The model must already be downloaded."""
 
     def __init__(self, model_name: str = EMBEDDING_MODEL):
-        # Imported here so that tests and tools that never load the model
-        # do not need torch.
+        # Lazy import for tests without the model.
         from sentence_transformers import SentenceTransformer
 
         self.model = SentenceTransformer(

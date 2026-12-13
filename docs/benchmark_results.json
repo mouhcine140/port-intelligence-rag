@@ -18,7 +18,7 @@
     "scope": "Version précédente, 402 chunks ; non rejoué après modification du parseur."
   },
   "docker_validated": false,
-  "ci_validated": false,
+  "ci_validated": true,
   "datasets": {
     "regression": {
       "dataset": "regression",
@@ -562,8 +562,12 @@
   "ci_validation": {
     "previous_main_commit": "18ef8cd",
     "previous_main_status": "success",
-    "current_snapshot_status": "pending_at_documentation_update",
-    "scope": "Lint, tests et retrieval sur corpus fictif uniquement ; pas de génération Qwen3, corpus complet ni Docker. Voir le badge CI pour le statut courant."
+    "current_snapshot_status": "success",
+    "scope": "Lint, tests et retrieval sur corpus fictif uniquement ; pas de génération Qwen3, corpus complet ni Docker. Voir le badge CI pour le statut courant.",
+    "validated_commit": "c5557f39c207544b8357d55b173336f46790595a",
+    "validated_branch": "main",
+    "workflow_run": 5,
+    "duration_s": 171
   },
   "retrieval_profile": {
     "chunks": 496,

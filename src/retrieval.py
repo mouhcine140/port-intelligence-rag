@@ -12,14 +12,11 @@ from src.config import MIN_SCORE, SEMANTIC_WEIGHT, TOP_K
 
 MODES = ("semantic", "lexical", "hybrid")
 
-# Very short chunks (a lone title, a page footer) often match a query well
-# without containing an answer, so their score is reduced.
+# Reduce the influence of titles and footers.
 SHORT_CHUNK_TOKENS = 20
 SHORT_CHUNK_FACTOR = 0.6
 
-# Neighbor expansion: the best results can bring in up to MAX_NEIGHBORS chunks
-# that sit right before or after them on the same page, so that the model sees
-# a sentence cut at a chunk boundary in full.
+# Include adjacent chunks from the same page.
 EXPANDED_RESULTS = 3
 MAX_NEIGHBORS = 3
 
