@@ -2,77 +2,39 @@
 
 [![CI](https://github.com/mouhcine140/port-intelligence-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/mouhcine140/port-intelligence-rag/actions/workflows/ci.yml)
 
-Assistant documentaire local pour les activités portuaires. L'application répond en français à partir de PDF et TXT, avec des citations et une abstention lorsque les informations sont insuffisantes. L'inférence est locale ; Internet est nécessaire pour l'installation et le téléchargement initial des modèles.
+Assistant documentaire développé dans le cadre du challenge technique CIRES Technologies. Il permet de poser des questions en français sur des fichiers PDF et TXT, de consulter les sources utilisées et de signaler lorsqu'une information manque dans les documents.
 
-## Résultats mesurés — 13 décembre 2026
-
-MacBook Pro M1, 8 Go, Python 3.11, Qwen3 4B Instruct via Ollama. Corpus complet : 8 documents, 496 passages, empreintes SHA-256 vérifiées, aucune question ignorée.
-
-| Indicateur | Régression (40) | Holdout (16) |
-|---|---:|---:|
-| Recall@1 (pages) | 81,25 % | 100 % |
-| Recall@3 (pages) | 98,44 % | 100 % |
-| Recall@6 (pages) | 100 % | 100 % |
-| Recall du contexte | 100 % | 100 % |
-| MRR@10 | 0,9115 | 1,0000 |
-| Exactitude du contenu | 38/40 (95 %) | 15/16 (93,75 %) |
-| Exactitude avec justification complète | 35/40 (87,5 %) | 15/16 (93,75 %) |
-| Abstentions attendues respectées | 8/8 | 4/4 |
-| Refus injustifiés | 1/32 | 1/12 |
-| Réponses avec citations | 31/31 | 11/11 |
-| Erreurs techniques | 0 | 0 |
-| Latence moyenne totale | 8,80 s | 8,37 s |
-| Latence médiane totale | 9,03 s | 7,88 s |
-| Latence moyenne du retrieval | 0,72 s | 0,38 s |
-
-44 tests passent en local, Ruff sans erreur. Les scores de contenu et de justification reposent sur une relecture assistée par IA, sans validation humaine indépendante. Les abstentions correctes sont incluses dans ces scores. Q10 est acceptée pour le contenu, mais pas pour la justification stricte. Le holdout a déjà été utilisé : il s'agit ici d'un contrôle de non-régression. Les latences sont celles de deux exécutions, sans protocole matériel contrôlé.
-
-Détails : [résultats](docs/benchmark_results.json), [version à 402 chunks](docs/benchmark_results_402_chunks.json), [expériences antérieures](docs/benchmark_results_historical.json).
+Le modèle tourne en local avec Ollama, sans clé API. Une connexion Internet est nécessaire pour la première installation.
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    A[PDF / TXT] --> B[Extraction texte et tableaux]
-    B --> C[Chunks 100 tokens / overlap 20]
+flowchart TD
+    A[PDF / TXT] --> B[Extraction du texte et des tableaux]
+    B --> C[Chunks : 100 tokens, overlap 20]
     C --> D[MiniLM multilingue]
     C --> E[TF-IDF]
-    Q[Question] --> R[Recherche hybride]
-    D --> R
+    D --> R[Recherche hybride]
     E --> R
+    Q[Question] --> R
     R --> S{Pertinence suffisante ?}
-    S -- non --> N[Abstention]
-    S -- oui --> X[Top 6 et voisins]
+    S -- Non --> N[Abstention]
+    S -- Oui --> X[Top 6 et voisins]
     X --> L[Qwen3 4B via Ollama]
-    L --> O[Réponse et citations]
+    L --> O[Réponse avec citations ou abstention]
 ```
 
-| Fichier | Rôle |
-|---|---|
-| `src/document_loader.py` | PyMuPDF, texte et tableaux ; traitement sélectif des rapports financiers, reconstruction des lignes reconnues et extraction générique de repli |
-| `src/chunker.py` | Découpage par phrases et fenêtres de tokens pour les phrases longues |
-| `src/embeddings.py` | Embeddings multilingues normalisés, calcul local |
-| `src/retrieval.py` | Index NumPy et TF-IDF en mémoire, recherche hybride et voisinage |
-| `src/pipeline.py` | Indexation, construction du contexte, génération et citations |
-| `src/providers/` | Interface du fournisseur LLM et client Ollama |
-| `src/config.py` | Paramètres via variables d'environnement |
-| `evaluation/` | Datasets, métriques, manifeste SHA-256 et script de benchmark |
-| `app.py` | Interface Streamlit |
+J'ai choisi une recherche hybride pour combiner la similarité sémantique (25 %) et la recherche par mots-clés (75 %). Une pénalité de 0,6 est appliquée aux passages de 20 tokens ou moins. Le contexte contient jusqu'à six passages et trois voisins, avec un seuil de pertinence de 0,25 sur les scores individuels.
 
-## Choix techniques
+L'index est stocké en mémoire avec NumPy et scikit-learn. Pour les tableaux financiers, l'extraction inclut un traitement adapté à certains formats rencontrés dans le corpus. Qwen3 utilise un contexte de 4096 tokens, une température de 0 et une sortie limitée à 500 tokens.
 
-- J'utilise MiniLM multilingue (384 dimensions), avec des chunks de 100 tokens et un chevauchement de 20 pour limiter la troncature à l'encodage.
-- La recherche combine 25 % de similarité sémantique et 75 % de TF-IDF. Les chunks de 20 tokens ou moins reçoivent un coefficient de 0,6.
-- Je retiens six passages dont au moins un score individuel atteint 0,25, puis jusqu'à trois voisins sur la même page.
-- Pour les PDF financiers, je conserve les blocs de texte et reconstruis un gabarit de comparaison à six colonnes. PyMuPDF extrait les autres tableaux, sauf sur les pages où ce gabarit est reconnu. Cette méthode reste dépendante de la mise en page.
-- Qwen3 4B Instruct fonctionne via Ollama (contexte 4096, température 0, maximum 500 tokens en sortie). Pas de fine-tuning.
-- L'index reste en mémoire : une base vectorielle externe n'est pas nécessaire pour ce corpus.
+## Installation locale
 
-## Lancer le projet en local (méthode validée sur Mac)
-
-Prérequis : Python 3.11, [Ollama](https://ollama.com/download) installé et démarré.
+Prérequis : Python 3.11 et [Ollama](https://ollama.com/download) installé et démarré.
 
 ```bash
+git clone https://github.com/mouhcine140/port-intelligence-rag.git
+cd port-intelligence-rag
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -82,33 +44,37 @@ python -c "from sentence_transformers import SentenceTransformer; SentenceTransf
 python -m streamlit run app.py
 ```
 
-Ouvrir http://localhost:8501. **Load demo corpus** charge les PDF/TXT présents dans `data/documents/`. Pour tester uniquement Port Atlas, utiliser les trois fichiers fictifs fournis ou les importer via **Upload** puis **Build index**. Sur Apple Silicon, utiliser Ollama natif.
+Ouvrir http://localhost:8501.
 
-Exemples sur Port Atlas (corpus fictif) :
+- **Load demo corpus** : charge les documents présents dans `data/documents/`.
+- **Upload** puis **Build index** : permet d'utiliser ses propres documents.
+- **Cited sources** : affiche les passages cités et les pages disponibles.
+- **Technical details** : affiche les scores de recherche et les temps de traitement.
 
-- Quelle est la capacité nominale annuelle du terminal Alpha ? → 850 000 EVP.
-- Quelle est la fréquence de maintenance des portiques et leur objectif mensuel de disponibilité ? → 30 jours et 97 %, deux passages cités.
-- Quel est le prix d'achat d'un portique ? → abstention attendue.
+Exemples avec les trois documents fictifs fournis :
 
-### Docker
+| Question | Réponse attendue |
+|---|---|
+| Quelle est la capacité annuelle du terminal Alpha ? | 850 000 EVP |
+| Quelle est la fréquence de maintenance préventive et le taux de disponibilité cible ? | 30 jours et 97 % |
+| Quel est le prix d'achat d'un portique ? | Information absente |
 
-#### Déploiement intégral
+## Docker
+
+### Déploiement intégral
 
 ```bash
 docker compose up --build
 ```
 
-Compose démarre Streamlit et Ollama et télécharge automatiquement Qwen3.
+La construction de l'image Linux ARM64, le démarrage des services, les 44 tests et le retrieval ont été vérifiés. Sur mon Mac M1 (8 Go de RAM), la génération sur CPU atteint le timeout de 180 secondes. La génération en Docker intégral n'a pas été validée sur une autre machine.
 
-La construction Linux ARM64, les 44 tests automatisés, le retrieval et le démarrage des services ont été validés.
+### Apple Silicon : mode hybride
 
-Sur mon Mac M1 (8 Go de RAM), la génération sur CPU dépasse le timeout de 180 secondes.
-
-#### Mode hybride (recommandé sur Apple Silicon)
-
-Avec Ollama natif démarré :
+Avec Docker Desktop et Ollama natif démarrés, arrêter les services Compose du projet s'ils sont déjà actifs :
 
 ```bash
+docker compose stop
 ollama pull qwen3:4b-instruct
 docker compose build app
 docker compose run --rm --no-deps --service-ports \
@@ -116,22 +82,28 @@ docker compose run --rm --no-deps --service-ports \
   app
 ```
 
-L'application est accessible sur http://localhost:8501.
+Le RAG tourne dans Docker et Ollama utilise le GPU du Mac via Metal. Les trois questions de démonstration ont donné les résultats attendus, en 27,54 s, 12,05 s et 3,94 s respectivement (une exécution par question).
 
-Ce mode utilise Ollama natif avec l'accélération GPU Metal.
+## Évaluation
 
-Tests réalisés sur Mac M1 :
+Corpus complet : 8 documents, 496 passages indexés. Tests réalisés sur MacBook Pro M1, 8 Go de RAM.
 
-| Question | Résultat | Temps total |
-|---|---|---:|
-| Capacité du terminal Alpha | 850 000 EVP, citation correcte | 27,54 s |
-| Maintenance et disponibilité | 30 jours et 97 %, citations correctes | 12,05 s |
-| Prix d'achat d'un portique | Abstention correcte | 3,94 s |
+| Métrique | Régression (40) | Holdout (16) |
+|---|---:|---:|
+| Recall@1 (pages) | 81,25 % | 100 % |
+| Recall@3 (pages) | 98,44 % | 100 % |
+| Recall@6 (pages) | 100 % | 100 % |
+| MRR@10 | 0,9115 | 1,0000 |
+| Abstentions attendues respectées | 8/8 | 4/4 |
+| Refus injustifiés | 1/32 | 1/12 |
+| Réponses avec citations | 31/31 | 11/11 |
+| Latence moyenne totale | 8,80 s | 8,37 s |
 
-Les trois tests ont réussi. Les temps correspondent à une seule exécution par question.
+Le recall est calculé sur les couples document/page attendus. La présence d'une citation ne garantit pas à elle seule la justesse d'une réponse. Les deux jeux ont déjà servi au développement ; ces résultats mesurent la non-régression, et les latences restent indicatives.
 
+Les résultats détaillés, la méthode de notation des réponses et les comparaisons de variantes sont disponibles dans [docs/benchmark_results.json](docs/benchmark_results.json). Voir aussi les [résultats à 402 chunks](docs/benchmark_results_402_chunks.json) et les [expériences précédentes](docs/benchmark_results_historical.json).
 
-## Évaluation reproductible
+### Reproduire les tests
 
 ```bash
 python -m evaluation.run --dataset demo
@@ -140,46 +112,37 @@ python -m evaluation.run --dataset regression --generate
 python -m evaluation.run --dataset holdout --generate
 ```
 
-Les deux dernières commandes exigent le corpus complet d'origine dans `data/documents/` (ou le chemin fourni via `--documents`), avec contrôle des huit SHA-256 et du nombre de questions. Les cinq PDF Tanger Med ne sont pas redistribués ; voir [la provenance](docs/corpus_sources.md). Les trois documents fictifs de démonstration sont inclus. Les rapports JSON/Markdown et les extraits récupérés restent locaux et sont ignorés par Git.
+Le corpus de démonstration contient 3 documents fictifs et 34 questions. Les deux derniers benchmarks nécessitent les 8 fichiers d'origine (dans `data/documents/` ou via `--documents`). Leurs empreintes SHA-256 sont vérifiées. Les 5 PDF Tanger Med ne sont pas inclus dans le dépôt : voir [la provenance du corpus](docs/corpus_sources.md). Les rapports détaillés générés restent locaux.
 
-| Dataset | Questions | Sans réponse | Documents |
-|---|---:|---:|---:|
-| demo | 34 | 8 | 3 fictifs |
-| regression | 40 | 8 | 8 mixtes |
-| holdout | 16 | 4 | 8 mixtes |
+## Structure du projet
 
-### Ablation — corpus complet après correction de l'extraction
+| Fichier ou dossier | Rôle |
+|---|---|
+| `app.py` | Interface Streamlit |
+| `src/document_loader.py` | Lecture des PDF/TXT et extraction des tableaux |
+| `src/chunker.py` | Découpage des documents |
+| `src/embeddings.py` | Encodage MiniLM |
+| `src/retrieval.py` | Recherche hybride |
+| `src/pipeline.py` | Indexation, contexte, génération et citations |
+| `src/providers/` | Client Ollama et interface LLM |
+| `src/config.py` | Configuration |
+| `evaluation/` | Questions et scripts d'évaluation |
+| `tests/` | Tests automatisés |
 
-| Variante | Recall@1 régression | Recall contexte régression | MRR@10 régression | Recall@1 holdout | Recall contexte holdout |
-|---|---:|---:|---:|---:|---:|
-| MiniLM seul | 71,88 % | 100 % | 0,839 | 66,67 % | 83,33 % |
-| TF-IDF seul | 68,75 % | 65,63 % | 0,828 | 83,33 % | 83,33 % |
-| Hybride | 68,75 % | 100 % | 0,841 | 91,67 % | 100 % |
-| + pénalité | 81,25 % | 100 % | 0,911 | 100 % | 100 % |
-| + voisins | 81,25 % | 100 % | 0,911 | 100 % | 100 % |
-
-Le recall mesure la couverture des couples document/page attendus ; le MRR mesure le rang du premier résultat pertinent. La pénalité des chunks courts améliore le classement. L'ajout des voisins ne change pas ces métriques sur les deux jeux. Les 12 abstentions correctes proviennent du LLM, pas du seuil de retrieval.
-
-### Profilage du retrieval
-
-Sur 496 chunks, cinq questions répétées trois fois après préchauffage, sans génération ni indexation : médiane de 11,35 ms (4 threads), 10,02 ms (2 threads) et 9,52 ms (1 thread). En génération complète, le retrieval moyen atteint 0,72 s en régression et 0,38 s en holdout. Je conserve la configuration CPU actuelle ; ces mesures ne démontrent pas une accélération algorithmique.
-
-Les diagnostics de nombres et de pages citées ne suffisent pas à valider le contenu d'une réponse.
-
-## Tests et intégration continue
+## Tests et CI
 
 ```bash
 python -m pytest -q
 ```
 
-Les tests couvrent l'extraction, le découpage, la recherche, les métriques et le pipeline. La CI exécute Ruff, pytest et le benchmark de retrieval sur les documents fictifs. Le commit `c5557f3` a passé la CI sur `main` le 12 décembre 2026. La génération Qwen3 sur le corpus complet et Docker ne sont pas testés par la CI.
+44 tests passent en local et sous Docker. GitHub Actions exécute Ruff, pytest et le benchmark de retrieval sur le corpus fictif. La génération avec Qwen3 et les tests Docker ont été effectués séparément en local, pas dans la CI.
 
-## Limites et pistes d'amélioration
+## Limites
 
-- PDF scannés sans OCR ; extraction des tableaux complexe et dépendante de leur structure.
-- Le modèle peut refuser malgré une preuve pertinente (V06, H02), omettre une information (Q07) ou citer un passage insuffisant (Q16, V10). Il peut également transformer une possibilité en certitude (Q10). La couverture des pages n'est pas la couverture des affirmations.
-- Contexte limité, sensibilité aux reformulations, absence de vérification sémantique automatique des citations et de garantie d'absence d'hallucinations.
-- Prototype mono-utilisateur, sans historique de conversation fourni au LLM, sans authentification ni déploiement de production validé.
-- Mesurer sur un corpus inédit et répéter les tests de latence dans des conditions contrôlées avant toute généralisation des résultats.
+- Pas d'OCR pour les PDF scannés ; extraction des tableaux dépendante de leur mise en page.
+- Réponses parfois incomplètes, citations insuffisantes ou refus malgré une information disponible.
+- Pas de vérification sémantique automatique des citations ni de garantie d'absence d'hallucinations.
+- Prototype local mono-utilisateur, sans authentification ni mémoire conversationnelle côté LLM.
+- Une évaluation sur un corpus inédit reste nécessaire.
 
-Projet de challenge technique CIRES Technologies, sans affiliation officielle à Tanger Med.
+Prototype réalisé pour le challenge CIRES Technologies, sans affiliation officielle à Tanger Med.
